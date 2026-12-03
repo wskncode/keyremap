@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KeyReMap — Type US ANSI on a Japanese MacBook Keyboard</title>
+  <meta name="description" content="Give your Japanese (JIS) MacBook keyboard true US ANSI key positions—number row, quotes, brackets, and Command keys—from the login screen to iPad Universal Control. Free, with no menu bar app and no permissions.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="KeyReMap — Type US ANSI on a Japanese MacBook Keyboard">
+  <meta property="og:description" content="Every US key, right where your fingers expect it. Free for MacBooks with a built-in Japanese keyboard.">
+  <meta property="og:image" content="https://wskncode.github.io/keyremap/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://wskncode.github.io/keyremap/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://wskncode.github.io/keyremap/assets/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+
+  <style>
+    :root {
+      --bg: #FBFBFD;
+      --surface: #FFFFFF;
+      --surface-soft: #F5F5F7;
+      --surface-dark: #1D1D1F;
+      --surface-dark-2: #2C2C2E;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --ink: #1D1D1F;
+      --ink-muted: #515154;
+      --ink-dim: #6E6E73;
+      --accent: #0071E3;
+      --accent-hover: #0077ED;
+      --accent-soft: rgba(0, 113, 227, 0.08);
+      --teal: #0F766E;
+      --teal-soft: rgba(15, 118, 110, 0.09);
+      --key-bg: #FFFFFF;
+      --key-muted: #F5F5F7;
+      --key-border: #D2D2D7;
+      --key-lip: #B8B8C0;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      --radius: 16px;
+      --radius-lg: 22px;
+      --max-w: 1080px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 14px;
+      z-index: 999;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(251, 251, 253, 0.86);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 58px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-icon-img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .send-mac {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: 0;
+      color: var(--accent);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+    .send-mac:hover { background: var(--accent-soft); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 980px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .btn-secondary:hover {
+      background: var(--accent-soft);
+    }
+
+    .btn-sm {
+      padding: 7px 15px;
+      font-size: 0.82rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 40px;
+      text-align: center;
+    }
+
+    .hero-meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--ink-dim);
+      margin-bottom: 14px;
+    }
+
+    .hero-meta .dot {
+      opacity: 0.45;
+    }
+
+    .hero-meta strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .hero-header {
+      max-width: 780px;
+      margin: 0 auto 28px;
+    }
+
+    h1 {
+      font-size: clamp(2.35rem, 5vw, 3.65rem);
+      line-height: 1.06;
+      letter-spacing: -0.032em;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: clamp(1.06rem, 2vw, 1.24rem);
+      line-height: 1.48;
+      color: var(--ink-muted);
+      max-width: 58ch;
+      margin: 0 auto 24px;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .hero-footnote {
+      font-size: 0.84rem;
+      color: var(--ink-dim);
+    }
+
+    /* Signature Interactive Keyboard */
+    .kbd-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.06);
+      text-align: left;
+    }
+
+    .kbd-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .kbd-toggle-group {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border-radius: 980px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .kbd-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 7px 15px;
+      border-radius: 980px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .kbd-mode-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10);
+    }
+
+    .kbd-presets {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .preset-label {
+      font-size: 0.8rem;
+      color: var(--ink-dim);
+      margin-right: 2px;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 980px;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .kbd-scroll {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .kbd-board {
+      min-width: 780px;
+      background: #E8E8ED;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kbd-row {
+      display: grid;
+      gap: 6px;
+    }
+
+    .row-num { grid-template-columns: repeat(13, minmax(0, 1fr)) 1.55fr; }
+    .row-qwerty { grid-template-columns: 1.45fr repeat(12, minmax(0, 1fr)) 1.25fr; }
+    .row-home { grid-template-columns: 1.75fr repeat(11, minmax(0, 1fr)) 1.55fr; }
+    .row-shift { grid-template-columns: 2.15fr repeat(11, minmax(0, 1fr)) 1.85fr; }
+    .row-bottom { grid-template-columns: 1fr 1fr 1fr 1.35fr 3.6fr 1.35fr 1fr 1fr 1fr 1fr; }
+
+    .keycap {
+      position: relative;
+      height: 46px;
+      background: var(--key-bg);
+      border: 1px solid var(--key-border);
+      border-radius: 7px;
+      box-shadow: 0 1.5px 0 var(--key-lip);
+      padding: 5px 7px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      cursor: default;
+      transition: border-color 0.15s ease, transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .keycap.is-interactive {
+      cursor: pointer;
+    }
+
+    .keycap.is-interactive:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .keycap.is-selected {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .keycap.remapped {
+      background: #F4F9FF;
+      border-color: rgba(0, 113, 227, 0.35);
+      box-shadow: 0 1.5px 0 rgba(0, 113, 227, 0.22);
+    }
+
+    .keycap.cmd-swap {
+      background: #F2FAF8;
+      border-color: rgba(15, 118, 110, 0.35);
+      box-shadow: 0 1.5px 0 rgba(15, 118, 110, 0.22);
+    }
+
+    .keycap.muted {
+      background: var(--key-muted);
+      color: var(--ink-dim);
+    }
+
+    .key-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.66rem;
+      line-height: 1;
+      color: var(--ink-dim);
+    }
+
+    .key-phys {
+      font-size: 0.60rem;
+      color: var(--ink-dim);
+      opacity: 0.85;
+    }
+
+    .key-main {
+      font-size: 0.90rem;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .keycap.remapped .key-main {
+      color: var(--accent);
+    }
+
+    .keycap.cmd-swap .key-main {
+      color: var(--teal);
+      font-size: 0.72rem;
+    }
+
+    .keycap.muted .key-main {
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--ink-dim);
+    }
+
+    .kbd-inspector {
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: var(--surface-soft);
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .inspector-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 980px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+    }
+
+    .pill-accent {
+      background: var(--accent-soft);
+      border-color: rgba(0, 113, 227, 0.25);
+      color: var(--accent);
+    }
+
+    .pill-teal {
+      background: var(--teal-soft);
+      border-color: rgba(15, 118, 110, 0.25);
+      color: var(--teal);
+    }
+
+    .inspector-note {
+      font-size: 0.85rem;
+      color: var(--ink-dim);
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-alt {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 660px;
+      margin-bottom: 34px;
+    }
+
+    .section-kicker {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+      letter-spacing: 0.01em;
+    }
+
+    h2 {
+      font-size: clamp(1.75rem, 3.4vw, 2.45rem);
+      letter-spacing: -0.028em;
+      line-height: 1.12;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-lead {
+      color: var(--ink-muted);
+      font-size: 1.04rem;
+    }
+
+    /* 3-card Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .section-alt .card {
+      background: var(--surface-soft);
+      border-color: transparent;
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 980px;
+      margin-bottom: 12px;
+    }
+    .badge-muted { background: rgba(0, 0, 0, 0.06); color: var(--ink-muted); }
+    .badge-blue { background: var(--accent-soft); color: var(--accent); }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); }
+
+    .card h3 {
+      font-size: 1.12rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    .big-key {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .key-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--key-border);
+      box-shadow: 0 1.5px 0 var(--key-lip);
+      color: var(--ink);
+    }
+
+    .key-chip-blue {
+      background: #F4F9FF;
+      border-color: rgba(0, 113, 227, 0.35);
+      color: var(--accent);
+    }
+
+    /* Comparison table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+
+    th {
+      background: var(--surface-soft);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th.col-highlight {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    td {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    td.col-highlight {
+      font-weight: 500;
+      color: var(--ink);
+      background: rgba(0, 113, 227, 0.02);
+    }
+
+    /* Key Map Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 980px;
+      cursor: pointer;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    code.key {
+      display: inline-block;
+      min-width: 30px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--key-border);
+      border-radius: 6px;
+      box-shadow: 0 1px 0 var(--key-lip);
+    }
+
+    code.key-us {
+      background: #F4F9FF;
+      border-color: rgba(0, 113, 227, 0.35);
+      color: var(--accent);
+    }
+
+    code.inline {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background: rgba(0, 0, 0, 0.05);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    /* Steps & Code */
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .code-block {
+      position: relative;
+      margin-top: 12px;
+      background: var(--surface-dark);
+      color: #F5F5F7;
+      border-radius: 12px;
+      padding: 14px 72px 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--surface-dark-2);
+      color: #F5F5F7;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 980px;
+      padding: 4px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { background: #3A3A3C; }
+
+    details.tech-drawer {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+    }
+
+    details.tech-drawer summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    details.tech-drawer summary::-webkit-details-marker { display: none; }
+
+    details.tech-drawer summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      color: var(--ink-dim);
+      font-weight: 400;
+    }
+
+    details.tech-drawer[open] summary::after { content: "−"; }
+
+    .tech-body {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      display: grid;
+      gap: 14px;
+    }
+
+    /* Closing CTA */
+    .cta-box {
+      background: var(--surface-dark);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 44px 32px;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .cta-box p {
+      color: #D2D2D7;
+      max-width: 52ch;
+      margin: 0 auto 24px;
+    }
+
+    .cta-meta {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: #A1A1A6;
+      overflow-wrap: anywhere;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      font-size: 0.84rem;
+      color: var(--ink-dim);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+    }
+
+    .footer-links a:hover { color: var(--ink); }
+
+    /* Stickers section */
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .sticker-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.05);
+    }
+
+    .sticker-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .sticker-caption {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--ink-dim);
+    }
+
+    .sticker-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .mobile-sticky-bar { display: none; }
+
+    @media (max-width: 900px) {
+      .grid-3, .grid-2, .sticker-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 820px) {
+      footer { padding-bottom: 88px; }
+      .mobile-sticky-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 40;
+        display: flex;
+        gap: 10px;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(251, 251, 253, 0.92);
+        backdrop-filter: saturate(180%) blur(18px);
+        -webkit-backdrop-filter: saturate(180%) blur(18px);
+        border-top: 1px solid var(--border);
+      }
+      .mobile-sticky-bar .btn {
+        flex: 1;
+        padding: 10px 12px;
+        font-size: 0.88rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container { padding: 0 16px; }
+      .hero { padding: 30px 0 28px; }
+      section { padding: 44px 0; }
+      .kbd-stage { padding: 14px; }
+      .cta-box { padding: 32px 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <nav class="site-nav" aria-label="Primary">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <img src="assets/icon.svg" alt="" class="brand-icon-img">
+        <span>KeyReMap</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#what-changes">What Changes</a></li>
+        <li><a href="#why">Before &amp; After</a></li>
+        <li><a href="#stickers">Stickers</a></li>
+        <li><a href="#compare">Compare</a></li>
+        <li><a href="#keymap">Full Key Map</a></li>
+        <li><a href="#install">Setup</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a class="btn btn-primary btn-sm" href="downloads/KeyReMap-2.0.1.zip" download>Download Free</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-meta">
+          <strong>Free</strong>
+          <span class="dot">·</span>
+          <span>v2.0.1</span>
+          <span class="dot">·</span>
+          <span>Built-in Japanese (JIS) MacBook keyboard</span>
+          <span class="dot">·</span>
+          <span>No menu bar app or permissions</span>
+        </div>
+
+        <div class="hero-header">
+          <h1>Every US key. Right where your fingers expect it.</h1>
+          <p class="hero-sub">
+            KeyReMap transforms your MacBook's built-in Japanese keyboard to type like US ANSI.
+            Your number row, quotes, brackets, and Command keys work from the login screen to iPad Universal Control, while external keyboards stay untouched.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="downloads/KeyReMap-2.0.1.zip" download>Download KeyReMap 2.0.1</a>
+            <a class="btn btn-secondary" href="#install">See 3-step setup</a>
+          </div>
+          <p class="hero-footnote">No menu bar icon. No Accessibility prompt. One restart after install.</p>
+          <button type="button" class="send-mac" id="send-to-mac-btn"><span id="send-to-mac-label">Browsing on iPhone? Send link to your Mac</span></button>
+        </div>
+
+        <!-- SIGNATURE INTERACTIVE KEYBOARD -->
+        <div class="kbd-stage" aria-label="Interactive Japanese JIS to US ANSI keyboard preview">
+          <div class="kbd-toolbar">
+            <div class="kbd-toggle-group" role="group" aria-label="Keyboard layout preview">
+              <button type="button" class="kbd-mode-btn" id="btn-after" aria-pressed="true">With KeyReMap (US ANSI)</button>
+              <button type="button" class="kbd-mode-btn" id="btn-before" aria-pressed="false">Physical JIS Keycaps</button>
+            </div>
+            <div class="kbd-presets" aria-label="Highlight common keys">
+              <span class="preset-label">Try a key:</span>
+              <button type="button" class="preset-btn" data-select="num3">Shift + 2 (@)</button>
+              <button type="button" class="preset-btn" data-select="colon">Quotes (' / ")</button>
+              <button type="button" class="preset-btn" data-select="at">Brackets ([ / ])</button>
+              <button type="button" class="preset-btn" data-select="eisu">英数 → ⌘</button>
+            </div>
+          </div>
+
+          <div class="kbd-scroll">
+            <div class="kbd-board" id="kbd-board">
+              <div class="kbd-row row-num">
+                <button type="button" class="keycap remapped is-interactive" data-id="num1"><span class="key-top"><span class="key-shift">~</span><span class="key-phys">JIS 1</span></span><span class="key-main">`</span></button>
+                <button type="button" class="keycap remapped is-interactive" data-id="num2"><span class="key-top"><span class="key-shift">!</span><span class="key-phys">JIS 2</span></span><span class="key-main">1</span></button>
+                <button type="button" class="keycap remapped is-interactive" data-id="num3"><span class="key-top"><span class="key-shift">@</span><span class="key-phys">JIS 3</span></span><span class="key-main">2</span></button>
+                <button type="button" class="keycap remapped is-interactive" data-id="num4"><span class="key-top"><span class="key-shift">#</span><span class="key-phys">JIS 4</span></span><span class="key-main">3</span></button>
+                <button type="button" class="keycap remapped is-interactive" data-id="num5"><span class="key-top"><span class="key-shift">$</span><span class="key-phys">JIS 5</span></span><span class="key-main">4</span></button>
+                <button type="button" class="keycap remapped is-interactive" data-id="num6"><span class="key-top"><span class="key-shift">%</span><span class="key-phys">JIS 6</span></span><span class="key-main">5</span></button>
+                <button type="button" class="keycap remapped is-interactive" data-id="num7"><span class="key-top"><span class="key-shift">^</span><span class="key-phys">JIS 7</span></span><span class="key-main">6</span></button>
+                <button type="button" class="keycap remapped is-interactive" data-id="num8"><span class="key-top"><span class="key-shift">&amp;</span><span class="key-phys">JIS 8</span></span><span class="key-main">7</span></button>
+                <button type="button" class="keycap remapped is-interactive" data-id="num9"><span class="key-top"><span class="key-shift">*</span><span class="key-phys">JIS 9</span></span><span class="key-main">8</span></button>
+                <button type="button" class="keycap remapped is-interactive" data-id="num0"><span class="key-top"><span class="key-shift">(</span><span class="key-phys">JIS 0</span></span><span class="key-main">9</span></button>
+                <button type="button" class="keycap remapped is-interactive" data-id="minus"><span class="key-top"><span class="key-shift">)</span><span class="key-phys">JIS -</span></span><span class="key-main">0</span></button>
+                <button type="button" class="keycap remapped is-interactive" data-id="caret"><span class="key-top"><span class="key-shift">_</span><span class="key-phys">JIS ^</span></span><span class="key-main">-</span></button>
+                <button type="button" class="keycap remapped is-interactive" data-id="yen"><span class="key-top"><span class="key-shift">+</span><span class="key-phys">JIS ¥</span></span><span class="key-main">=</span></button>
+                <div class="keycap muted"><span class="key-top"><span></span><span></span></span><span class="key-main">delete</span></div>
+              </div>
+
+              <div class="kbd-row row-qwerty">
+                <div class="keycap muted"><span class="key-top"><span></span><span></span></span><span class="key-main">tab</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">Q</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">W</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">E</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">R</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">T</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">Y</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">U</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">I</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">O</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">P</span></div>
+                <button type="button" class="keycap remapped is-interactive" data-id="at"><span class="key-top"><span class="key-shift">{</span><span class="key-phys">JIS @</span></span><span class="key-main">[</span></button>
+                <button type="button" class="keycap remapped is-interactive" data-id="lbrack"><span class="key-top"><span class="key-shift">}</span><span class="key-phys">JIS [</span></span><span class="key-main">]</span></button>
+                <div class="keycap muted"><span class="key-top"><span></span><span></span></span><span class="key-main">return</span></div>
+              </div>
+
+              <div class="kbd-row row-home">
+                <div class="keycap muted"><span class="key-top"><span></span><span></span></span><span class="key-main">control</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">A</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">S</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">D</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">F</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">G</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">H</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">J</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">K</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">L</span></div>
+                <div class="keycap"><span class="key-top"><span>:</span><span></span></span><span class="key-main">;</span></div>
+                <button type="button" class="keycap remapped is-interactive" data-id="colon"><span class="key-top"><span class="key-shift">"</span><span class="key-phys">JIS :</span></span><span class="key-main">'</span></button>
+                <button type="button" class="keycap remapped is-interactive" data-id="rbrack"><span class="key-top"><span class="key-shift">|</span><span class="key-phys">JIS ]</span></span><span class="key-main">\</span></button>
+              </div>
+
+              <div class="kbd-row row-shift">
+                <div class="keycap muted"><span class="key-top"><span></span><span></span></span><span class="key-main">shift</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">Z</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">X</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">C</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">V</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">B</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">N</span></div>
+                <div class="keycap"><span class="key-top"><span></span><span></span></span><span class="key-main">M</span></div>
+                <div class="keycap"><span class="key-top"><span>&lt;</span><span></span></span><span class="key-main">,</span></div>
+                <div class="keycap"><span class="key-top"><span>&gt;</span><span></span></span><span class="key-main">.</span></div>
+                <div class="keycap"><span class="key-top"><span>?</span><span></span></span><span class="key-main">/</span></div>
+                <button type="button" class="keycap remapped is-interactive" data-id="ro"><span class="key-top"><span class="key-shift">_</span><span class="key-phys">JIS ろ</span></span><span class="key-main">_</span></button>
+                <div class="keycap muted"><span class="key-top"><span></span><span></span></span><span class="key-main">shift</span></div>
+              </div>
+
+              <div class="kbd-row row-bottom">
+                <div class="keycap muted"><span class="key-top"><span></span><span></span></span><span class="key-main">fn / 🌐</span></div>
+                <div class="keycap muted"><span class="key-top"><span></span><span></span></span><span class="key-main">option</span></div>
+                <div class="keycap muted"><span class="key-top"><span></span><span></span></span><span class="key-main">⌘ cmd</span></div>
+                <button type="button" class="keycap cmd-swap is-interactive" data-id="eisu"><span class="key-top"><span class="key-shift">⌘</span><span class="key-phys">英数</span></span><span class="key-main">Left ⌘</span></button>
+                <div class="keycap muted"><span class="key-top"><span></span><span></span></span><span class="key-main">space</span></div>
+                <button type="button" class="keycap cmd-swap is-interactive" data-id="kana"><span class="key-top"><span class="key-shift">⌘</span><span class="key-phys">かな</span></span><span class="key-main">Right ⌘</span></button>
+                <div class="keycap muted"><span class="key-top"><span></span><span></span></span><span class="key-main">option</span></div>
+                <div class="keycap muted"><span class="key-top"><span></span><span></span></span><span class="key-main">◀</span></div>
+                <div class="keycap muted"><span class="key-top"><span></span><span></span></span><span class="key-main">▲/▼</span></div>
+                <div class="keycap muted"><span class="key-top"><span></span><span></span></span><span class="key-main">▶</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kbd-inspector" aria-live="polite" id="kbd-inspector">
+            <div class="inspector-main">
+              <span class="pill" id="ins-phys">Press the ¥ key</span>
+              <span>→</span>
+              <span class="pill pill-accent" id="ins-base">Types = (or + with Shift)</span>
+            </div>
+            <span class="inspector-note" id="ins-note">Click any highlighted key above to see what it types after installing KeyReMap.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-CARD WHAT CHANGES -->
+    <section id="what-changes" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Familiar From Key One</div>
+          <h2>Three changes that make a JIS keyboard feel like US ANSI.</h2>
+          <p class="section-lead">Every row, symbol, and shortcut moves to where US typists naturally reach.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="big-key">
+              <span class="key-chip">2</span>
+              <span>→</span>
+              <span class="key-chip key-chip-blue">1 !</span>
+            </div>
+            <h3>Number row shifts left</h3>
+            <p>
+              Backtick sits top-left, <code class="inline">1</code> through <code class="inline">0</code> move one key left, and <code class="inline">-</code> and <code class="inline">=</code> finish the row beside Delete. <code class="inline">Shift + 2</code> types <code class="inline">@</code> again.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="big-key">
+              <span class="key-chip">:</span>
+              <span>→</span>
+              <span class="key-chip key-chip-blue">' "</span>
+            </div>
+            <h3>Punctuation lands at home</h3>
+            <p>
+              Brackets (<code class="inline">[ ]</code>), quotes (<code class="inline">' "</code>), backslash (<code class="inline">\ |</code>), and underscore (<code class="inline">_</code> on <code class="inline">ろ</code>) align with a standard US MacBook.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="big-key">
+              <span class="key-chip">英数 / かな</span>
+              <span>→</span>
+              <span class="key-chip key-chip-blue">⌘</span>
+            </div>
+            <h3>Command sits under both thumbs</h3>
+            <p>
+              <code class="inline">英数</code> and <code class="inline">かな</code> act as Left and Right Command right beside the spacebar. Switch input languages anytime with Globe or <code class="inline">Control + Space</code>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEFORE -> AFTER -> IMPACT -->
+    <section id="why">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Before → After → Impact</div>
+          <h2>Why picking "U.S." in System Settings isn't enough.</h2>
+          <p class="section-lead">
+            A Japanese MacBook has different physical key positions and labels. KeyReMap bridges both the keys and the characters behind them.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-badge badge-muted">Before</span>
+            <h3>Your fingers and screen disagree</h3>
+            <p>
+              Even with Apple's built-in U.S. layout selected, pressing <code class="inline">Shift + 2</code> still types <code class="inline">"</code> and brackets stay offset. Manual tweaks drop away after macOS idles or restarts.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-badge badge-blue">After</span>
+            <h3>System-level positions that stay put</h3>
+            <p>
+              KeyReMap moves the built-in keys inside macOS itself and pairs them with the custom <code class="inline">[US]®</code> layout. A lightweight check keeps the mapping active even across system resets.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-badge badge-teal">Impact</span>
+            <h3>Type by feel, everywhere</h3>
+            <p>
+              Login passwords, Terminal commands, <code class="inline">⌘ + 1</code> tab jumps, <code class="inline">⌘⇧ + 3</code> screenshots, and even an iPad controlled over Universal Control all follow US muscle memory.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STICKERS + KEYREMAP -->
+    <section id="stickers" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Works With US Stickers</div>
+          <h2>Stickers fix what you see. KeyReMap fixes what you type.</h2>
+          <p class="section-lead">
+            Pasting US keycap stickers onto a Japanese MacBook changes the printed legends—but macOS still outputs Japanese symbols underneath. KeyReMap bridges the software side so your fingers and screen agree.
+          </p>
+        </div>
+
+        <div class="sticker-grid">
+          <div class="sticker-frame">
+            <img src="assets/jis-us-sticker-layout.jpg" alt="US ANSI keyboard sticker sheet cut to fit a Japanese JIS MacBook keyboard" width="926" height="412" loading="lazy" decoding="async">
+            <p class="sticker-caption">US keycap sticker layout shaped for a Japanese (JIS) MacBook—matching the shifted number row, brackets, quotes, backslash, and dual Command keys around the shorter JIS spacebar.</p>
+          </div>
+          <div class="sticker-stack">
+            <article class="card">
+              <span class="card-badge badge-blue">Matched by KeyReMap</span>
+              <h3>Number row, symbols &amp; Command keys</h3>
+              <p>
+                KeyReMap aligns the shifted number row (<code class="inline">` ~</code> through <code class="inline">= +</code>), brackets (<code class="inline">[ {</code>, <code class="inline">] }</code>), quotes (<code class="inline">' "</code>), backslash (<code class="inline">\ |</code>), <code class="inline">ろ → _</code>, and <code class="inline">英数 / かな → ⌘</code> with US sticker legends.
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-badge badge-muted">Good to Know</span>
+              <h3>If your sticker sheet swaps Caps Lock &amp; Control</h3>
+              <p>
+                KeyReMap leaves <code class="inline">Control</code> left of <code class="inline">A</code>, <code class="inline">Option</code>, and <code class="inline">Fn</code> untouched. If your sticker sheet moves <code class="inline">Caps Lock</code> beside <code class="inline">A</code>, swap those two keys in <strong>System Settings → Keyboard → Keyboard Shortcuts → Modifier Keys</strong>.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON TABLE -->
+    <section id="compare">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Side by Side</div>
+          <h2>Stock U.S. layout vs. KeyReMap</h2>
+          <p class="section-lead">What changes on a Japanese MacBook the moment KeyReMap is installed.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Experience on a JIS MacBook</th>
+                <th>Stock "U.S." Input Source</th>
+                <th class="col-highlight">With KeyReMap v2.0.1</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Number row (<code class="inline">`</code> <code class="inline">1</code>–<code class="inline">0</code> <code class="inline">-</code> <code class="inline">=</code>)</td>
+                <td>Starts at 1; <code class="inline">`</code> is missing top-left</td>
+                <td class="col-highlight">Shifted one key left in exact US ANSI order</td>
+              </tr>
+              <tr>
+                <td>Quotes, brackets &amp; backslash</td>
+                <td>Keeps JIS symbols (<code class="inline">Shift+2</code> = <code class="inline">"</code>)</td>
+                <td class="col-highlight">True US ANSI positions via <code class="inline">[US]®</code></td>
+              </tr>
+              <tr>
+                <td><code class="inline">英数</code> &amp; <code class="inline">かな</code> beside spacebar</td>
+                <td>Only switch input language</td>
+                <td class="col-highlight">Act as Left &amp; Right Command (<code class="inline">⌘</code>)</td>
+              </tr>
+              <tr>
+                <td>Command shortcuts (<code class="inline">⌘+1</code>, <code class="inline">⌘⇧+3</code>, <code class="inline">⌘+]</code>)</td>
+                <td>Follow old JIS key locations</td>
+                <td class="col-highlight">Follow the remapped US positions</td>
+              </tr>
+              <tr>
+                <td>Login screen &amp; password fields</td>
+                <td>JIS layout or unshifted keys</td>
+                <td class="col-highlight">Active at macOS login and every password field</td>
+              </tr>
+              <tr>
+                <td>iPad via Universal Control</td>
+                <td>Sends JIS key positions</td>
+                <td class="col-highlight">Passes US key positions to iPad (with Australian layout)</td>
+              </tr>
+              <tr>
+                <td>External USB / Bluetooth keyboards</td>
+                <td>Shared setting</td>
+                <td class="col-highlight">Left completely untouched by design</td>
+              </tr>
+              <tr>
+                <td>Menu bar app or Accessibility permission</td>
+                <td>None</td>
+                <td class="col-highlight">None — zero menu bar apps or privacy prompts</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLETE KEY REFERENCE -->
+    <section id="keymap">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Full Key Reference</div>
+          <h2>Every key, mapped clearly.</h2>
+          <p class="section-lead">Browse the exact output for each physical JIS key in base and Shift states.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Key mapping categories">
+          <button type="button" class="tab-btn" role="tab" id="tab-numbers" aria-selected="true" aria-controls="panel-numbers">Number Row (13)</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-punct" aria-selected="false" aria-controls="panel-punct">Punctuation (8)</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-cmd" aria-selected="false" aria-controls="panel-cmd">Command Keys (2)</button>
+        </div>
+
+        <div class="table-wrap" role="tabpanel" id="panel-numbers" aria-labelledby="tab-numbers">
+          <table>
+            <thead>
+              <tr>
+                <th>Physical JIS Key</th>
+                <th>Types (Base)</th>
+                <th>Types (Shift)</th>
+                <th>Shortcut Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code class="key">1</code></td><td><code class="key key-us">`</code></td><td><code class="key key-us">~</code></td><td>Top-left backtick &amp; tilde</td></tr>
+              <tr><td><code class="key">2</code></td><td><code class="key key-us">1</code></td><td><code class="key key-us">!</code></td><td><code class="inline">⌘ + this key</code> jumps to Tab 1</td></tr>
+              <tr><td><code class="key">3</code></td><td><code class="key key-us">2</code></td><td><code class="key key-us">@</code></td><td><code class="inline">Shift + this key</code> types <code class="inline">@</code></td></tr>
+              <tr><td><code class="key">4</code></td><td><code class="key key-us">3</code></td><td><code class="key key-us">#</code></td><td><code class="inline">⌘⇧ + this key</code> takes screenshot</td></tr>
+              <tr><td><code class="key">5</code></td><td><code class="key key-us">4</code></td><td><code class="key key-us">$</code></td><td>Matches US 4 / $</td></tr>
+              <tr><td><code class="key">6</code></td><td><code class="key key-us">5</code></td><td><code class="key key-us">%</code></td><td>Matches US 5 / %</td></tr>
+              <tr><td><code class="key">7</code></td><td><code class="key key-us">6</code></td><td><code class="key key-us">^</code></td><td>Matches US 6 / ^</td></tr>
+              <tr><td><code class="key">8</code></td><td><code class="key key-us">7</code></td><td><code class="key key-us">&amp;</code></td><td>Matches US 7 / &amp;</td></tr>
+              <tr><td><code class="key">9</code></td><td><code class="key key-us">8</code></td><td><code class="key key-us">*</code></td><td>Matches US 8 / *</td></tr>
+              <tr><td><code class="key">0</code></td><td><code class="key key-us">9</code></td><td><code class="key key-us">(</code></td><td>Matches US 9 / (</td></tr>
+              <tr><td><code class="key">-</code></td><td><code class="key key-us">0</code></td><td><code class="key key-us">)</code></td><td>Matches US 0 / )</td></tr>
+              <tr><td><code class="key">^</code></td><td><code class="key key-us">-</code></td><td><code class="key key-us">_</code></td><td>Hyphen / underscore</td></tr>
+              <tr><td><code class="key">¥ (yen)</code></td><td><code class="key key-us">=</code></td><td><code class="key key-us">+</code></td><td>Equals / plus beside Delete</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap" role="tabpanel" id="panel-punct" aria-labelledby="tab-punct" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th>Physical JIS Key</th>
+                <th>Types (Base)</th>
+                <th>Types (Shift)</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code class="key">@</code></td><td><code class="key key-us">[</code></td><td><code class="key key-us">{</code></td><td>US left bracket &amp; brace</td></tr>
+              <tr><td><code class="key">[</code></td><td><code class="key key-us">]</code></td><td><code class="key key-us">}</code></td><td><code class="inline">⌘ + this key</code> goes forward</td></tr>
+              <tr><td><code class="key">;</code></td><td><code class="key">;</code></td><td><code class="key">:</code></td><td>Unchanged</td></tr>
+              <tr><td><code class="key">:</code></td><td><code class="key key-us">'</code></td><td><code class="key key-us">"</code></td><td>US apostrophe &amp; double quote</td></tr>
+              <tr><td><code class="key">]</code></td><td><code class="key key-us">\</code></td><td><code class="key key-us">|</code></td><td>US backslash &amp; pipe</td></tr>
+              <tr><td><code class="key">,</code></td><td><code class="key">,</code></td><td><code class="key">&lt;</code></td><td>Unchanged</td></tr>
+              <tr><td><code class="key">.</code></td><td><code class="key">.</code></td><td><code class="key">&gt;</code></td><td>Unchanged</td></tr>
+              <tr><td><code class="key">ろ</code> (left of right Shift)</td><td><code class="key key-us">_</code></td><td><code class="key key-us">_</code></td><td>Types underscore in base &amp; shift</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap" role="tabpanel" id="panel-cmd" aria-labelledby="tab-cmd" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th>Physical JIS Key</th>
+                <th>Acts As</th>
+                <th>How to Switch Input Languages</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code class="key">英数</code> (left of space)</td><td><code class="key key-us">Left Command (⌘)</code></td><td>Use the Globe key or <code class="inline">Control + Space</code></td></tr>
+              <tr><td><code class="key">かな</code> (right of space)</td><td><code class="key key-us">Right Command (⌘)</code></td><td>Use the Globe key or <code class="inline">Control + Space</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETUP IN 3 STEPS -->
+    <section id="install" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Ready in Minutes</div>
+          <h2>Install once. Type naturally.</h2>
+          <p class="section-lead">
+            For any MacBook with a built-in Japanese (JIS) keyboard. Key moves start immediately; one restart loads the <code class="inline">[US]®</code> layout.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="step-num">1</span>
+            <h3>Download &amp; run the installer</h3>
+            <p>Unzip <code class="inline">KeyReMap-2.0.1.zip</code>, then run this command in Terminal:</p>
+            <div class="code-block">
+              <button type="button" class="copy-btn" data-copy="cd ~/Downloads/KeyReMap-2.0.1 && sudo ./install.sh">Copy</button>
+              <code>cd ~/Downloads/KeyReMap-2.0.1 &amp;&amp; sudo ./install.sh</code>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="step-num">2</span>
+            <h3>Restart your Mac once</h3>
+            <p>
+              Restart (or log out and back in) once so macOS loads the <code class="inline">[US]®</code> keyboard layout across your session and login screen.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="step-num">3</span>
+            <h3>Select <code class="inline">[US]®</code></h3>
+            <p>
+              Go to <strong>System Settings → Keyboard → Input Sources → Edit → + → Others → [US]®</strong>, then pick it from your menu bar and login screen.
+            </p>
+          </article>
+        </div>
+
+        <details class="tech-drawer">
+          <summary>Using an iPad with Universal Control, verifying, or uninstalling?</summary>
+          <div class="tech-body">
+            <div>
+              <strong>iPad over Universal Control:</strong> Move your Mac cursor onto the iPad, then open iPad <strong>Settings → General → Keyboard → Hardware Keyboard → English → Australian</strong>.
+            </div>
+            <div>
+              <strong>How it works under the hood:</strong> KeyReMap applies 16 hardware key moves to the built-in keyboard via <code class="inline">hidutil</code> (preserving existing mappings such as <code class="inline">Caps Lock → F20</code>), re-checks every 3 seconds via lightweight <code class="inline">launchd</code> jobs if macOS restarts its HID service, and installs <code class="inline">/Library/Keyboard Layouts/JIStoUS.keylayout</code>.
+            </div>
+            <div>
+              <strong>Verify in Terminal:</strong>
+              <div class="code-block">
+                <button type="button" class="copy-btn" data-copy="hidutil property --matching '{&quot;Built-In&quot;:true,&quot;PrimaryUsagePage&quot;:1,&quot;PrimaryUsage&quot;:6}' --get UserKeyMapping">Copy</button>
+                <code>hidutil property --matching '{"Built-In":true,"PrimaryUsagePage":1,"PrimaryUsage":6}' --get UserKeyMapping</code>
+              </div>
+            </div>
+            <div>
+              <strong>Clean one-command uninstall:</strong> Removes both background jobs, deletes the layout file, and restores your built-in keyboard. Afterwards, remove <code class="inline">[US]®</code> from Input Sources and restart.
+              <div class="code-block">
+                <button type="button" class="copy-btn" data-copy="cd ~/Downloads/KeyReMap-2.0.1 && sudo ./install.sh uninstall">Copy</button>
+                <code>cd ~/Downloads/KeyReMap-2.0.1 &amp;&amp; sudo ./install.sh uninstall</code>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- HONEST FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Good to Know</div>
+          <h2>Questions &amp; honest limits</h2>
+          <p class="section-lead">Clear answers on what KeyReMap touches, what it leaves alone, and macOS limits.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>Does it affect my external keyboard?</h3>
+            <p>No. KeyReMap targets only the MacBook's built-in JIS keyboard, so external US or mechanical keyboards behave exactly as before.</p>
+          </article>
+
+          <article class="card">
+            <h3>Does it need Accessibility permission?</h3>
+            <p>No. There is no background menu-bar app watching your keystrokes, and no Accessibility or Input Monitoring grant is required.</p>
+          </article>
+
+          <article class="card">
+            <h3>What about FileVault at cold boot?</h3>
+            <p>With FileVault enabled, the very first password prompt after a cold restart runs before macOS boots, so remapping is not active yet. A letters-only password avoids any mismatch.</p>
+          </article>
+
+          <article class="card">
+            <h3>Are there any key limitations?</h3>
+            <p>
+              The <code class="inline">[US]®</code> layout has no Option-symbol layer (like <code class="inline">–</code> or <code class="inline">™</code>). On an iPad via Universal Control, <code class="inline">ろ</code> types <code class="inline">`</code> because iPadOS uses the Australian layout; use <code class="inline">Shift</code> + the <code class="inline">-</code> key for <code class="inline">_</code>.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Do I need US keyboard stickers?</h3>
+            <p>
+              No—KeyReMap works even if you touch-type on bare Japanese keycaps. If you paste US stickers onto your JIS MacBook, KeyReMap ensures every key outputs the US character printed on the sticker.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>How do I switch between Japanese and English input?</h3>
+            <p>
+              Since <code class="inline">英数</code> and <code class="inline">かな</code> become Left and Right Command, press the <strong>Globe</strong> key or <code class="inline">Control + Space</code> to switch input sources anytime.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING CTA -->
+    <section class="section-alt">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Ready for US typing on your Japanese MacBook?</h2>
+          <p>Download KeyReMap 2.0.1 free, run the installer once, and keep typing like you never left a US keyboard.</p>
+          <a class="btn btn-primary" href="downloads/KeyReMap-2.0.1.zip" download>Download KeyReMap-2.0.1.zip (9.2 KB)</a>
+          <div class="cta-meta">
+            v2.0.1 (2026-10-15) · Built-in JIS MacBook (country code 15) · SHA-256: 4f8738c1680bfdd5d0c2ed8171e698107ec353fbcb282b003c5aaec9e8369955
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="mobile-sticky-bar" aria-label="Quick Actions">
+    <a class="btn btn-secondary" href="#install">3-step setup</a>
+    <a class="btn btn-primary" href="downloads/KeyReMap-2.0.1.zip" download>Download Free</a>
+  </aside>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>KeyReMap v2.0.1 · Support: <a href="mailto:wskncode@gmail.com">wskncode@gmail.com</a></div>
+      <div class="footer-links">
+        <a href="downloads/KeyReMap-2.0.1.zip" download>Download</a>
+        <a href="#stickers">Stickers</a>
+        <a href="#keymap">Full Key Map</a>
+        <a href="#install">Setup</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://www.threads.com/@wskncode" target="_blank" rel="noopener noreferrer">Threads</a>
+        <a href="https://www.instagram.com/wskncode/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://wskncode.github.io/rulekeys/" target="_blank" rel="noopener">RuleKeys for Mac</a>
+        <a href="https://wskncode.github.io/magicaltouch/" target="_blank" rel="noopener">Magical Touch for Mac</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const KEYS = {
+        num1:  { jisMain: "1", jisShift: "!",  usMain: "`",       usShift: "~",  note: "Moves backtick (`) and tilde (~) to the top-left key." },
+        num2:  { jisMain: "2", jisShift: "\"", usMain: "1",       usShift: "!",  note: "Types 1 and !, and works with ⌘ + 1 to jump to Tab 1." },
+        num3:  { jisMain: "3", jisShift: "#",  usMain: "2",       usShift: "@",  note: "Types 2 and @ — Shift + 2 now gives @ like a US keyboard." },
+        num4:  { jisMain: "4", jisShift: "$",  usMain: "3",       usShift: "#",  note: "Types 3 and #, and triggers ⌘⇧ + 3 screenshots." },
+        num5:  { jisMain: "5", jisShift: "%",  usMain: "4",       usShift: "$",  note: "Types 4 and $ at the US ANSI position." },
+        num6:  { jisMain: "6", jisShift: "&",  usMain: "5",       usShift: "%",  note: "Types 5 and % at the US ANSI position." },
+        num7:  { jisMain: "7", jisShift: "'",  usMain: "6",       usShift: "^",  note: "Types 6 and ^ at the US ANSI position." },
+        num8:  { jisMain: "8", jisShift: "(",  usMain: "7",       usShift: "&",  note: "Types 7 and & at the US ANSI position." },
+        num9:  { jisMain: "9", jisShift: ")",  usMain: "8",       usShift: "*",  note: "Types 8 and * at the US ANSI position." },
+        num0:  { jisMain: "0", jisShift: "~",  usMain: "9",       usShift: "(",  note: "Types 9 and ( at the US ANSI position." },
+        minus: { jisMain: "-", jisShift: "=",  usMain: "0",       usShift: ")",  note: "Types 0 and ) at the US ANSI position." },
+        caret: { jisMain: "^", jisShift: "~",  usMain: "-",       usShift: "_",  note: "Types hyphen (-) and underscore (_)." },
+        yen:   { jisMain: "¥", jisShift: "|",  usMain: "=",       usShift: "+",  note: "Types equals (=) and plus (+) right beside Delete." },
+        at:    { jisMain: "@", jisShift: "`",  usMain: "[",       usShift: "{",  note: "Types left bracket ([) and brace ({) right of P." },
+        lbrack:{ jisMain: "[", jisShift: "{",  usMain: "]",       usShift: "}",  note: "Types right bracket (]) and brace (}); ⌘ + ] goes forward." },
+        colon: { jisMain: ":", jisShift: "*",  usMain: "'",       usShift: "\"", note: "Types apostrophe (') and double quote (\") beside Return." },
+        rbrack:{ jisMain: "]", jisShift: "}",  usMain: "\\",      usShift: "|",  note: "Types backslash (\\) and pipe (|)." },
+        ro:    { jisMain: "ろ", jisShift: "_",  usMain: "_",       usShift: "_",  note: "Types underscore (_) in both base and Shift on Mac." },
+        eisu:  { jisMain: "英数", jisShift: "", usMain: "Left ⌘",  usShift: "⌘",  note: "Acts as Left Command beside the spacebar. Switch input with Globe or Control + Space.", isCmd: true },
+        kana:  { jisMain: "かな", jisShift: "", usMain: "Right ⌘", usShift: "⌘",  note: "Acts as Right Command beside the spacebar. Switch input with Globe or Control + Space.", isCmd: true }
+      };
+
+      const btnAfter = document.getElementById("btn-after");
+      const btnBefore = document.getElementById("btn-before");
+      const interactiveKeys = document.querySelectorAll(".keycap.is-interactive");
+      const presetBtns = document.querySelectorAll(".preset-btn");
+      const insPhys = document.getElementById("ins-phys");
+      const insBase = document.getElementById("ins-base");
+      const insNote = document.getElementById("ins-note");
+
+      let mode = "after";
+      let selectedId = "yen";
+
+      function renderInspector() {
+        const d = KEYS[selectedId];
+        if (!d) return;
+        insPhys.textContent = "Press the " + d.jisMain + " key";
+        if (d.isCmd) {
+          insBase.textContent = "Acts as " + d.usMain;
+          insBase.className = "pill pill-teal";
+        } else {
+          insBase.textContent = "Types " + d.usMain + " (or " + d.usShift + " with Shift)";
+          insBase.className = "pill pill-accent";
+        }
+        insNote.textContent = d.note;
+      }
+
+      function renderKeyboard() {
+        btnAfter.setAttribute("aria-pressed", mode === "after" ? "true" : "false");
+        btnBefore.setAttribute("aria-pressed", mode === "before" ? "true" : "false");
+
+        interactiveKeys.forEach((el) => {
+          const id = el.dataset.id;
+          const d = KEYS[id];
+          if (!d) return;
+          const shiftEl = el.querySelector(".key-shift");
+          const mainEl = el.querySelector(".key-main");
+          const physEl = el.querySelector(".key-phys");
+
+          if (mode === "after") {
+            mainEl.textContent = d.usMain;
+            shiftEl.textContent = d.usShift;
+            physEl.textContent = "JIS " + d.jisMain;
+          } else {
+            mainEl.textContent = d.jisMain;
+            shiftEl.textContent = d.jisShift;
+            physEl.textContent = "→ " + d.usMain;
+          }
+          el.classList.toggle("is-selected", id === selectedId);
+        });
+      }
+
+      btnAfter.addEventListener("click", () => { mode = "after"; renderKeyboard(); });
+      btnBefore.addEventListener("click", () => { mode = "before"; renderKeyboard(); });
+
+      interactiveKeys.forEach((el) => {
+        el.addEventListener("click", () => {
+          selectedId = el.dataset.id;
+          renderKeyboard();
+          renderInspector();
+        });
+      });
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedId = btn.dataset.select;
+          mode = "after";
+          renderKeyboard();
+          renderInspector();
+        });
+      });
+
+      renderKeyboard();
+      renderInspector();
+
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const panels = document.querySelectorAll("[role='tabpanel']");
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("aria-controls");
+          tabBtns.forEach((b) => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+          panels.forEach((p) => {
+            if (p.id === targetId) p.removeAttribute("hidden");
+            else p.setAttribute("hidden", "");
+          });
+        });
+      });
+
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const text = btn.dataset.copy;
+          if (!navigator.clipboard) return;
+          navigator.clipboard.writeText(text).then(() => {
+            const prev = btn.textContent;
+            btn.textContent = "Copied";
+            setTimeout(() => { btn.textContent = prev; }, 1400);
+          }).catch(() => {});
+        });
+      });
+
+      const sendBtn = document.getElementById("send-to-mac-btn");
+      const sendLab = document.getElementById("send-to-mac-label");
+      if (sendBtn && sendLab) {
+        const shareUrl = "https://wskncode.github.io/keyremap/";
+        const defTxt = sendLab.textContent;
+        let st;
+        const flash = (msg) => { sendLab.textContent = msg; clearTimeout(st); st = setTimeout(() => { sendLab.textContent = defTxt; }, 3000); };
+        sendBtn.addEventListener("click", () => {
+          if (navigator.share) {
+            navigator.share({ title: "KeyReMap for Mac", text: "Type US ANSI on a Japanese MacBook keyboard:", url: shareUrl }).catch((e) => {
+              if (e && e.name === "AbortError") return;
+              window.location.href = "mailto:?subject=KeyReMap%20for%20Mac&body=" + encodeURIComponent(shareUrl);
+            });
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(() => flash("Link copied — paste it on your Mac")).catch(() => {
+              window.location.href = "mailto:?subject=KeyReMap%20for%20Mac&body=" + encodeURIComponent(shareUrl);
+            });
+          } else {
+            window.location.href = "mailto:?subject=KeyReMap%20for%20Mac&body=" + encodeURIComponent(shareUrl);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
