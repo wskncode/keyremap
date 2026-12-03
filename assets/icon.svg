@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="kr-platter" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EEF3FA"/>
+      <stop offset="100%" stop-color="#D4DFEF"/>
+    </linearGradient>
+    <linearGradient id="kr-cap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EDF2FA"/>
+    </linearGradient>
+  </defs>
+  <rect fill="url(#kr-platter)" stroke="#BAC7DC" stroke-width="3" x="12" y="12" width="232" height="232" rx="54"/>
+  <rect fill="#C8D4E8" x="48" y="48" width="160" height="160" rx="34"/>
+  <rect fill="url(#kr-cap)" stroke="#FFFFFF" stroke-width="2" x="56" y="52" width="144" height="140" rx="28"/>
+  <text x="90" y="108" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="38" font-weight="700" fill="#515154" text-anchor="middle">¥</text>
+  <text x="166" y="108" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="40" font-weight="800" fill="#0071E3" text-anchor="middle">=</text>
+  <path d="M90 140 C108 162, 146 162, 163 141" fill="none" stroke="#0071E3" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M144 139 L164 140 L161 159" fill="none" stroke="#0071E3" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
