@@ -901,10 +901,46 @@
       gap: 16px;
     }
 
+    .rulekeys-banner {
+      margin-top: 24px;
+      background: linear-gradient(135deg, #F5F9FF 0%, #EDF4FF 100%);
+      border: 1px solid rgba(0, 113, 227, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .rulekeys-banner-copy {
+      max-width: 68ch;
+    }
+
+    .rulekeys-banner-copy h3 {
+      font-size: 1.12rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 6px 0 6px;
+    }
+
+    .rulekeys-banner-copy p {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    .card.wide {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #F5F9FF 0%, #EDF4FF 100%);
+      border-color: rgba(0, 113, 227, 0.22);
+    }
+
     .mobile-sticky-bar { display: none; }
 
     @media (max-width: 900px) {
       .grid-3, .grid-2, .sticker-grid { grid-template-columns: 1fr; }
+      .card.wide { grid-column: auto; }
       .nav-links { display: none; }
     }
 
@@ -1227,6 +1263,17 @@
             </article>
           </div>
         </div>
+
+        <div class="rulekeys-banner">
+          <div class="rulekeys-banner-copy">
+            <span class="card-badge badge-blue">Bonus Workflow · KeyReMap + RuleKeys</span>
+            <h3>Make your extra JIS keys flexible with RuleKeys</h3>
+            <p>
+              KeyReMap maps <code class="inline">ろ</code> to <code class="inline">_</code> and <code class="inline">英数 / かな</code> to Command—leaving you with extra physical keys around the shorter spacebar and Right Shift (like the custom Shortcut and Globe icons on the sticker layout). Pair KeyReMap with <a href="https://wskncode.github.io/rulekeys/?utm_source=keyremap&utm_medium=stickers_text" target="_blank" rel="noopener"><strong>RuleKeys</strong></a> to customize any extra key flexibly—hold for a multi-modifier shortcut lane (app launcher, AI/Siri key, or window tiling) and tap for a normal key, with 1 custom rule free forever.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="https://wskncode.github.io/rulekeys/?utm_source=keyremap&utm_medium=stickers_banner" target="_blank" rel="noopener">Customize extra keys with RuleKeys →</a>
+        </div>
       </div>
     </section>
 
@@ -1356,7 +1403,7 @@
               <tr><td><code class="key">]</code></td><td><code class="key key-us">\</code></td><td><code class="key key-us">|</code></td><td>US backslash &amp; pipe</td></tr>
               <tr><td><code class="key">,</code></td><td><code class="key">,</code></td><td><code class="key">&lt;</code></td><td>Unchanged</td></tr>
               <tr><td><code class="key">.</code></td><td><code class="key">.</code></td><td><code class="key">&gt;</code></td><td>Unchanged</td></tr>
-              <tr><td><code class="key">ろ</code> (left of right Shift)</td><td><code class="key key-us">_</code></td><td><code class="key key-us">_</code></td><td>Types underscore in base &amp; shift</td></tr>
+              <tr><td><code class="key">ろ</code> (left of right Shift)</td><td><code class="key key-us">_</code></td><td><code class="key key-us">_</code></td><td>Types underscore by default; customize flexibly as a shortcut key with <a href="https://wskncode.github.io/rulekeys/?utm_source=keyremap&utm_medium=keymap" target="_blank" rel="noopener">RuleKeys</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -1491,6 +1538,13 @@
               Since <code class="inline">英数</code> and <code class="inline">かな</code> become Left and Right Command, press the <strong>Globe</strong> key or <code class="inline">Control + Space</code> to switch input sources anytime.
             </p>
           </article>
+
+          <article class="card wide">
+            <h3>Can I customize extra JIS keys like ろ or Right Command even further?</h3>
+            <p>
+              Yes. Once KeyReMap gives you true US ANSI typing, pair it with <a href="https://wskncode.github.io/rulekeys/?utm_source=keyremap&utm_medium=faq" target="_blank" rel="noopener"><strong>RuleKeys</strong></a> to make extra keys on your Japanese MacBook super flexible—assign hold shortcuts (dedicated Shortcuts key, AI/Siri trigger, or window tiling) plus a quick-tap action on the same key, with 1 rule free forever.
+            </p>
+          </article>
         </div>
       </div>
     </section>
@@ -1526,7 +1580,7 @@
         <a href="#faq">FAQ</a>
         <a href="https://www.threads.com/@wskncode" target="_blank" rel="noopener noreferrer">Threads</a>
         <a href="https://www.instagram.com/wskncode/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="https://wskncode.github.io/rulekeys/" target="_blank" rel="noopener">RuleKeys for Mac</a>
+        <a href="https://wskncode.github.io/rulekeys/?utm_source=keyremap&utm_medium=footer" target="_blank" rel="noopener">RuleKeys for Mac</a>
         <a href="https://wskncode.github.io/magicaltouch/" target="_blank" rel="noopener">Magical Touch for Mac</a>
       </div>
     </div>
