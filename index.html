@@ -153,6 +153,8 @@
       border-radius: 8px;
     }
     .send-mac:hover { background: var(--accent-soft); }
+    .send-mac { min-height: 44px; }
+    nav .btn-sm { min-height: 44px; display: inline-flex; align-items: center; }
 
     .nav-links {
       display: flex;
@@ -874,6 +876,10 @@
 
     .footer-links a:hover { color: var(--ink); }
 
+    .footer-badge { margin-top: 12px; }
+    .footer-badge a { display: inline-block; min-height: 44px; line-height: 0; }
+    .footer-badge img { display: block; height: 44px; width: auto; max-width: 100%; }
+
     /* Stickers section */
     .sticker-grid {
       display: grid;
@@ -1007,7 +1013,7 @@
         <li><a href="#install">Setup</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
-      <a class="btn btn-primary btn-sm" href="https://wskncode.gumroad.com/l/keyremap" target="_blank" rel="noopener">Get KeyReMap — $0+</a>
+      <a class="btn btn-primary btn-sm" href="https://wskncode.gumroad.com/l/keyremap?utm_source=landing&amp;utm_medium=button&amp;utm_campaign=nav" target="_blank" rel="noopener">Get KeyReMap — $0+</a>
     </div>
   </nav>
 
@@ -1032,7 +1038,7 @@
             Your number row, quotes, brackets, and Command keys work from the login screen to iPad Universal Control, while external keyboards stay untouched.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://wskncode.gumroad.com/l/keyremap" target="_blank" rel="noopener">Get KeyReMap 2.0.1 — $0+</a>
+            <a class="btn btn-primary" href="https://wskncode.gumroad.com/l/keyremap?utm_source=landing&amp;utm_medium=button&amp;utm_campaign=hero" target="_blank" rel="noopener">Get KeyReMap 2.0.1 — $0+</a>
             <a class="btn btn-secondary" href="#install">See 3-step setup</a>
           </div>
           <p class="hero-footnote">No menu bar icon. No Accessibility prompt. One restart after install.</p>
@@ -1565,7 +1571,7 @@
           <h2>Ready for US typing on your Japanese MacBook?</h2>
           <p>Get KeyReMap 2.0.1 and the custom sticker layout on Gumroad — pay $10, or name your own price including $0. Download the sticker layout free right here too, run the installer once, and type like you never left a US keyboard.</p>
           <div class="hero-actions" style="margin-bottom:0">
-            <a class="btn btn-primary" href="https://wskncode.gumroad.com/l/keyremap" target="_blank" rel="noopener">Get KeyReMap on Gumroad ($0+)</a>
+            <a class="btn btn-primary" href="https://wskncode.gumroad.com/l/keyremap?utm_source=landing&amp;utm_medium=button&amp;utm_campaign=pricing" target="_blank" rel="noopener">Get KeyReMap on Gumroad ($0+)</a>
             <a class="btn btn-secondary" href="assets/jis-us-sticker-layout.jpg" download="KeyReMap-JIS-to-US-Stickers.jpg">Download Free Sticker Layout</a>
           </div>
           <div class="cta-meta">
@@ -1578,14 +1584,16 @@
 
   <aside class="mobile-sticky-bar" aria-label="Quick Actions">
     <a class="btn btn-secondary" href="#install">3-step setup</a>
-    <a class="btn btn-primary" href="https://wskncode.gumroad.com/l/keyremap" target="_blank" rel="noopener">Get KeyReMap — $0+</a>
+    <a class="btn btn-primary" href="https://wskncode.gumroad.com/l/keyremap?utm_source=landing&amp;utm_medium=button&amp;utm_campaign=sticky" target="_blank" rel="noopener">Get KeyReMap — $0+</a>
   </aside>
 
   <footer>
     <div class="container footer-inner">
-      <div>KeyReMap v2.0.1 · Support: <a href="mailto:wskncode@gmail.com">wskncode@gmail.com</a></div>
+      <div>KeyReMap v2.0.1 · Support: <a href="mailto:wskncode@gmail.com">wskncode@gmail.com</a>
+        <div class="footer-badge"><a href="https://www.mactools.pro"><img src="https://www.mactools.pro/mactools-badge-dark.svg" alt="Listed on MacTools Pro" width="176" height="44" /></a></div>
+      </div>
       <div class="footer-links">
-        <a href="https://wskncode.gumroad.com/l/keyremap" target="_blank" rel="noopener">Get KeyReMap</a>
+        <a href="https://wskncode.gumroad.com/l/keyremap?utm_source=landing&amp;utm_medium=link&amp;utm_campaign=footer" target="_blank" rel="noopener">Get KeyReMap</a>
         <a href="#stickers">Stickers</a>
         <a href="#keymap">Full Key Map</a>
         <a href="#install">Setup</a>
@@ -1744,6 +1752,24 @@
           }
         });
       }
+    })();
+  </script>
+  <script>
+    /* Passes an incoming utm_source / utm_medium / utm_campaign on to the Gumroad links, so Gumroad can show x, threads, directories. Silent on any error. */
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search), inc = {}, ok = /^[A-Za-z0-9_.~-]{1,64}$/;
+        ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { var v = q.get(k); if (v && ok.test(v)) inc[k] = v; });
+        if (!inc.utm_source) return;
+        document.querySelectorAll('a[href*="gumroad.com/"]').forEach(function (a) {
+          var u = new URL(a.href, location.href);
+          if (!/(^|\.)gumroad\.com$/.test(u.hostname)) return;
+          var pos = [u.searchParams.get('utm_medium'), u.searchParams.get('utm_campaign')].filter(Boolean).join('_');
+          if (pos && !u.searchParams.has('utm_content')) u.searchParams.set('utm_content', pos);
+          Object.keys(inc).forEach(function (k) { u.searchParams.set(k, inc[k]); });
+          a.setAttribute('href', u.toString());
+        });
+      } catch (e) {}
     })();
   </script>
 </body>
