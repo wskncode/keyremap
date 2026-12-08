@@ -17,6 +17,45 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://wskncode.github.io/keyremap/assets/og-image.png">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "KeyReMap",
+        "softwareVersion": "2.0.1",
+        "operatingSystem": "macOS",
+        "applicationCategory": "UtilitiesApplication",
+        "url": "https://wskncode.github.io/keyremap/",
+        "image": "https://wskncode.github.io/keyremap/assets/icon.svg",
+        "screenshot": "https://wskncode.github.io/keyremap/assets/og-image.png",
+        "description": "Transform your MacBook's built-in Japanese (JIS) keyboard to type like US ANSI from the login screen to iPad Universal Control, while external keyboards stay untouched.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does it affect my external keyboard?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. KeyReMap targets only the MacBook's built-in JIS keyboard, so external US or mechanical keyboards behave exactly as before." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it need Accessibility permission?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. There is no background menu-bar app watching your keystrokes, and no Accessibility or Input Monitoring grant is required." }
+          },
+          {
+            "@type": "Question",
+            "name": "What about FileVault at cold boot?",
+            "acceptedAnswer": { "@type": "Answer", "text": "With FileVault enabled, the very first password prompt after a cold restart runs before macOS boots, so remapping is not active yet. A letters-only password avoids any mismatch." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <style>
     :root {
@@ -97,6 +136,66 @@
       max-width: var(--max-w);
       margin: 0 auto;
       padding: 0 24px;
+    }
+
+    /* Cross-app Utility Bar & Ask AI */
+    .apps-bar {
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+    }
+    .apps-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      min-height: 34px;
+      padding: 6px 0;
+      flex-wrap: wrap;
+    }
+    .apps-bar-links {
+      display: flex;
+      align-items: center;
+      gap: 6px 14px;
+      flex-wrap: wrap;
+    }
+    .apps-bar-label {
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .apps-bar a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .apps-bar a:hover { color: var(--accent); }
+    .apps-bar-ver {
+      color: var(--accent) !important;
+      font-weight: 600 !important;
+    }
+    .ask-ai-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--ink-dim);
+    }
+    .ask-ai-row a {
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .ask-ai-row a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     /* Navigation */
@@ -876,7 +975,7 @@
 
     .footer-links a:hover { color: var(--ink); }
 
-    .footer-badge { margin-top: 12px; }
+    .footer-badge { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
     .footer-badge a { display: inline-block; min-height: 44px; line-height: 0; }
     .footer-badge img { display: block; height: 44px; width: auto; max-width: 100%; }
 
@@ -1110,6 +1209,18 @@
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
+  <div class="apps-bar" aria-label="More wskncode Mac apps">
+    <div class="container apps-bar-inner">
+      <div class="apps-bar-links">
+        <span class="apps-bar-label">More Mac apps:</span>
+        <a href="https://wskncode.github.io/magicaltouch/apps/?utm_source=keyremap&amp;utm_medium=topbar&amp;utm_campaign=hub">All Apps</a>
+        <a href="https://wskncode.github.io/magicaltouch/?utm_source=keyremap&amp;utm_medium=topbar&amp;utm_campaign=magicaltouch">Magical Touch (Magic Mouse Taps)</a>
+        <a href="https://wskncode.github.io/rulekeys/?utm_source=keyremap&amp;utm_medium=topbar&amp;utm_campaign=rulekeys">RuleKeys (One-Key Shortcuts)</a>
+      </div>
+      <a class="apps-bar-ver" href="#install">v2.0.1 · Built-in JIS MacBook →</a>
+    </div>
+  </div>
+
   <nav class="site-nav" aria-label="Primary">
     <div class="container nav-inner">
       <a class="brand" href="#">
@@ -1155,6 +1266,12 @@
           </div>
           <p class="hero-footnote">No menu bar icon. No Accessibility prompt. One restart after install.</p>
           <button type="button" class="send-mac" id="send-to-mac-btn"><span id="send-to-mac-label">Browsing on iPhone? Send link to your Mac</span></button>
+          <div class="ask-ai-row" aria-label="Ask AI about KeyReMap">
+            <span>Ask AI if KeyReMap fits your Mac:</span>
+            <a href="https://chatgpt.com/?q=Does+KeyReMap+2.0.1+remap+only+the+MacBook+built-in+Japanese+%28JIS%29+keyboard+to+US+ANSI+using+hidutil+and+JIStoUS.keylayout+while+leaving+external+keyboards+untouched%3F" target="_blank" rel="noopener">ChatGPT</a>
+            <a href="https://claude.ai/new?q=Does+KeyReMap+2.0.1+remap+only+the+MacBook+built-in+Japanese+%28JIS%29+keyboard+to+US+ANSI+using+hidutil+and+JIStoUS.keylayout+while+leaving+external+keyboards+untouched%3F" target="_blank" rel="noopener">Claude</a>
+            <a href="https://www.perplexity.ai/search?q=KeyReMap+Japanese+JIS+MacBook+to+US+ANSI+hidutil+wskncode" target="_blank" rel="noopener">Perplexity</a>
+          </div>
         </div>
 
         <!-- SIGNATURE INTERACTIVE KEYBOARD -->
@@ -1737,9 +1854,10 @@
   <footer>
     <div class="container footer-inner">
       <div>KeyReMap v2.0.1 · Support: <a href="mailto:wskncode@gmail.com">wskncode@gmail.com</a>
-        <div class="footer-badge"><a href="https://www.mactools.pro"><img src="https://www.mactools.pro/mactools-badge-dark.svg" alt="Listed on MacTools Pro" width="176" height="44" /></a></div>
+        <div class="footer-badge"><a href="https://www.mactools.pro"><img src="https://www.mactools.pro/mactools-badge-dark.svg" alt="Listed on MacTools Pro" width="176" height="44" /></a><a href="https://favtray.com/mac-apps/app/keyremap" target="_blank" rel="noopener"><img src="https://favtray.com/badges/dockyard-listed-dark.svg" alt="Listed on Dockyard" width="200" height="54" /></a></div>
       </div>
       <div class="footer-links">
+        <a href="https://wskncode.github.io/magicaltouch/apps/?utm_source=keyremap&amp;utm_medium=footer&amp;utm_campaign=hub">All Mac Apps</a>
         <a href="https://wskncode.gumroad.com/l/keyremap?utm_source=landing&amp;utm_medium=link&amp;utm_campaign=footer" target="_blank" rel="noopener">Get KeyReMap</a>
         <a href="#stickers">Stickers</a>
         <a href="#keymap">Full Key Map</a>
@@ -1748,7 +1866,7 @@
         <a href="https://www.threads.com/@wskncode" target="_blank" rel="noopener noreferrer">Threads</a>
         <a href="https://www.instagram.com/wskncode/" target="_blank" rel="noopener noreferrer">Instagram</a>
         <a href="https://wskncode.github.io/rulekeys/?utm_source=keyremap&utm_medium=footer" target="_blank" rel="noopener">RuleKeys for Mac</a>
-        <a href="https://wskncode.github.io/magicaltouch/" target="_blank" rel="noopener">Magical Touch for Mac</a>
+        <a href="https://wskncode.github.io/magicaltouch/?utm_source=keyremap&amp;utm_medium=footer&amp;utm_campaign=magicaltouch" target="_blank" rel="noopener">Magical Touch for Mac</a>
       </div>
     </div>
   </footer>
