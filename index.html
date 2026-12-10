@@ -35,9 +35,11 @@
       {
         "@type": "SoftwareApplication",
         "name": "KeyReMap",
-        "softwareVersion": "2.0.1",
+        "softwareVersion": "2.0.2",
         "operatingSystem": "macOS",
         "applicationCategory": "UtilitiesApplication",
+        "copyrightHolder": { "@type": "Organization", "name": "wskncode" },
+        "license": "https://wskncode.github.io/keyremap/LICENSE",
         "url": "https://wskncode.github.io/keyremap/",
         "downloadUrl": "https://wskncode.gumroad.com/l/keyremap",
         "image": "https://wskncode.github.io/keyremap/assets/icon.svg",
@@ -496,12 +498,12 @@
       <div class="container hero-in">
         <div class="hero-eyebrow">
           <span class="hero-eyebrow-dot" aria-hidden="true"></span>
-          <span>v2.0.1 · Built-in Japanese (JIS) MacBook · $0+ ($10 suggested)</span>
+          <span>v2.0.2 · Built-in Japanese (JIS) MacBook · $0+ ($10 suggested)</span>
         </div>
         <h1>Every US key. <span class="h-muted">Right where your fingers expect it.</span></h1>
         <p class="lead">KeyReMap transforms your MacBook's built-in Japanese keyboard to type like US ANSI. Your number row, quotes, brackets, and Command keys work from the login screen to iPad Universal Control, while external keyboards stay untouched.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="https://wskncode.gumroad.com/l/keyremap?utm_source=landing&amp;utm_medium=button&amp;utm_campaign=hero" target="_blank" rel="noopener">Get KeyReMap 2.0.1 · $0+</a>
+          <a class="btn btn-primary btn-lg" href="https://wskncode.gumroad.com/l/keyremap?utm_source=landing&amp;utm_medium=button&amp;utm_campaign=hero" target="_blank" rel="noopener">Get KeyReMap 2.0.2 · $0+</a>
           <a class="btn btn-secondary btn-lg" href="#install">See 3-step setup</a>
         </div>
         <div class="hero-meta-links">
@@ -522,7 +524,7 @@
               <span class="mac-dot mac-dot-yellow"></span>
               <span class="mac-dot mac-dot-green"></span>
             </div>
-            <span class="window-title">KeyReMap v2.0.1 · Interactive JIS → US ANSI Preview</span>
+            <span class="window-title">KeyReMap v2.0.2 · Interactive JIS → US ANSI Preview</span>
             <span class="window-status-pill">Built-in JIS Only</span>
           </div>
 
@@ -774,7 +776,7 @@
               <tr>
                 <th>Experience on a JIS MacBook</th>
                 <th>Stock "U.S." Input Source</th>
-                <th class="col-highlight">With KeyReMap v2.0.1</th>
+                <th class="col-highlight">With KeyReMap v2.0.2</th>
               </tr>
             </thead>
             <tbody>
@@ -884,7 +886,7 @@
           <div class="trust-cell"><span class="trust-num">03</span><h3>Login &amp; Universal Control</h3><p>Active at the macOS login screen, inside every password field, and when controlling an iPad via Universal Control.</p></div>
           <div class="trust-cell"><span class="trust-num">04</span><h3>Zero Accessibility prompts</h3><p>No menu bar app watching keystrokes, and no Accessibility or Input Monitoring permissions required.</p></div>
           <div class="trust-cell"><span class="trust-num">05</span><h3>Free sticker layout included</h3><p>Download the custom JIS-to-US keycap sticker layout free right from this page or with your Gumroad bundle.</p></div>
-          <div class="trust-cell"><span class="trust-num">06</span><h3>Pay what you want ($0+)</h3><p>Download for $0 or chip in $10 (suggested) on Gumroad. Includes a clean one-command uninstaller.</p></div>
+          <div class="trust-cell"><span class="trust-num">06</span><h3>Official freeware ($0+)</h3><p>Download for $0 or chip in $10 (suggested) on Gumroad. All rights reserved by wskncode; not for resale. Includes one-command uninstall.</p></div>
         </div>
       </div>
     </section>
@@ -902,10 +904,10 @@
           <article class="card">
             <span class="step-num">1</span>
             <h3>Download &amp; run the installer</h3>
-            <p>Unzip <code class="inline">KeyReMap-2.0.1.zip</code>, then run this command in Terminal:</p>
+            <p>Unzip <code class="inline">KeyReMap-2.0.2.zip</code>, then run this command in Terminal:</p>
             <div class="code-block">
-              <button type="button" class="copy-btn" data-copy="cd ~/Downloads/KeyReMap-2.0.1 && sudo ./install.sh">Copy</button>
-              <code>cd ~/Downloads/KeyReMap-2.0.1 &amp;&amp; sudo ./install.sh</code>
+              <button type="button" class="copy-btn" data-copy="cd ~/Downloads/KeyReMap-2.0.2 && sudo ./install.sh">Copy</button>
+              <code>cd ~/Downloads/KeyReMap-2.0.2 &amp;&amp; sudo ./install.sh</code>
             </div>
           </article>
           <article class="card">
@@ -933,10 +935,17 @@
               </div>
             </div>
             <div>
+              <strong>Verify SHA-256 checksum (official package):</strong> Expected hash is <code class="inline">f709d76b3326fbf101eeaef6eb25cedd6bc80f3f26f674f7996f82cd2b2569a0</code>.
+              <div class="code-block">
+                <button type="button" class="copy-btn" data-copy="shasum -a 256 ~/Downloads/KeyReMap-2.0.2.zip">Copy</button>
+                <code>shasum -a 256 ~/Downloads/KeyReMap-2.0.2.zip</code>
+              </div>
+            </div>
+            <div>
               <strong>Clean one-command uninstall:</strong> Removes both background jobs, deletes the layout file, and restores your built-in keyboard. Afterwards, remove <code class="inline">[US]®</code> from Input Sources and restart.
               <div class="code-block">
-                <button type="button" class="copy-btn" data-copy="cd ~/Downloads/KeyReMap-2.0.1 && sudo ./install.sh uninstall">Copy</button>
-                <code>cd ~/Downloads/KeyReMap-2.0.1 &amp;&amp; sudo ./install.sh uninstall</code>
+                <button type="button" class="copy-btn" data-copy="cd ~/Downloads/KeyReMap-2.0.2 && sudo ./install.sh uninstall">Copy</button>
+                <code>cd ~/Downloads/KeyReMap-2.0.2 &amp;&amp; sudo ./install.sh uninstall</code>
               </div>
             </div>
           </div>
@@ -965,12 +974,13 @@
 
         <div class="cta-box">
           <h2>Ready for US typing on your Japanese MacBook?</h2>
-          <p>Get KeyReMap 2.0.1 and the custom sticker layout on Gumroad: pay $10, or name your own price including $0. Download the sticker layout free right here too, run the installer once, and type like you never left a US keyboard.</p>
+          <p>Get KeyReMap 2.0.2 and the custom sticker layout on Gumroad: pay $10, or name your own price including $0. Download the sticker layout free right here too, run the installer once, and type like you never left a US keyboard.</p>
           <div class="hero-actions" style="margin-bottom:0">
             <a class="btn btn-primary btn-lg" href="https://wskncode.gumroad.com/l/keyremap?utm_source=landing&amp;utm_medium=button&amp;utm_campaign=pricing" target="_blank" rel="noopener">Get KeyReMap on Gumroad ($0+)</a>
             <a class="btn btn-secondary btn-lg" href="assets/jis-us-sticker-layout.jpg" download="KeyReMap-JIS-to-US-Stickers.jpg">Download Free Sticker Layout</a>
           </div>
-          <div class="cta-meta">v2.0.1 (2026-10-15) · Built-in JIS MacBook (country code 15) · SHA-256: 4f8738c1680bfdd5d0c2ed8171e698107ec353fbcb282b003c5aaec9e8369955</div>
+          <div class="cta-meta">v2.0.2 (2026-12-10) · Built-in JIS MacBook (country code 15) · SHA-256: f709d76b3326fbf101eeaef6eb25cedd6bc80f3f26f674f7996f82cd2b2569a0</div>
+          <div class="cta-meta" style="margin-top:6px;">© 2026 wskncode · Freeware, All Rights Reserved. Official free download only; not for resale or redistribution (<a href="LICENSE" style="color:inherit;text-decoration:underline;">License</a>).</div>
         </div>
       </div>
     </section>
@@ -984,7 +994,7 @@
   <footer>
     <div class="container footer-inner">
       <div>
-        <p>KeyReMap v2.0.1 · Support: <a href="mailto:wskncode@gmail.com">wskncode@gmail.com</a></p>
+        <p>© 2026 wskncode · All rights reserved · KeyReMap v2.0.2 · Official freeware (not for resale) · Support: <a href="mailto:wskncode@gmail.com">wskncode@gmail.com</a></p>
         <div class="footer-badge">
           <a href="https://www.mactools.pro">
             <img class="badge-dark" src="https://www.mactools.pro/mactools-badge-dark.svg" alt="Listed on MacTools Pro" width="176" height="44">
@@ -1005,6 +1015,7 @@
         <a href="#faq">FAQ</a>
         <a href="https://www.threads.com/@wskncode" target="_blank" rel="noopener noreferrer">Threads</a>
         <a href="https://www.instagram.com/wskncode/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="LICENSE">License</a>
         <a href="https://wskncode.github.io/rulekeys/?utm_source=keyremap&amp;utm_medium=footer" target="_blank" rel="noopener">RuleKeys</a>
         <a href="https://wskncode.github.io/magicaltouch/?utm_source=keyremap&amp;utm_medium=footer&amp;utm_campaign=magicaltouch" target="_blank" rel="noopener">Magical Touch</a>
       </div>
