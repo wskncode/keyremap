@@ -7,16 +7,24 @@
   <meta name="description" content="Give your Japanese (JIS) MacBook keyboard true US ANSI key positions: number row, quotes, brackets, and Command keys, from the login screen to iPad Universal Control. Pay what you want on Gumroad, $0+ ($10 suggested).">
   <meta name="theme-color" content="#0a0c10" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://wskncode.github.io/keyremap/">
+  <meta property="og:site_name" content="wskncode">
   <meta property="og:title" content="KeyReMap: Type US ANSI on a Japanese MacBook Keyboard">
   <meta property="og:description" content="Every US key, right where your fingers expect it. Pay what you want on Gumroad, $0+ ($10 suggested), free JIS-to-US sticker layout included.">
   <meta property="og:image" content="https://wskncode.github.io/keyremap/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KeyReMap for macOS: Type US ANSI on a Japanese (JIS) MacBook keyboard">
   <meta property="og:url" content="https://wskncode.github.io/keyremap/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KeyReMap: Type US ANSI on a Japanese MacBook Keyboard">
+  <meta name="twitter:description" content="Every US key, right where your fingers expect it. Pay what you want on Gumroad, $0+ ($10 suggested), free JIS-to-US sticker layout included.">
   <meta name="twitter:image" content="https://wskncode.github.io/keyremap/assets/og-image.png">
+  <meta name="twitter:image:alt" content="KeyReMap for macOS: Type US ANSI on a Japanese (JIS) MacBook keyboard">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="apple-touch-icon" href="assets/icon.svg">
 
   <script>
     (function () {
@@ -969,7 +977,20 @@
           <article class="card"><h3>Are there any key limitations?</h3><p>The <code class="inline">[US]®</code> layout has no Option-symbol layer (like <code class="inline">–</code> or <code class="inline">™</code>). On an iPad via Universal Control, <code class="inline">ろ</code> types <code class="inline">`</code> because iPadOS uses the Australian layout; use <code class="inline">Shift</code> + the <code class="inline">-</code> key for <code class="inline">_</code>.</p></article>
           <article class="card"><h3>Do I need US keyboard stickers?</h3><p>No, KeyReMap works even if you touch-type on bare Japanese keycaps. If you want to paste US stickers onto your JIS MacBook, you can <a href="assets/jis-us-sticker-layout.jpg" download="KeyReMap-JIS-to-US-Stickers.jpg">download our custom US-for-JIS sticker layout free</a> or grab it in the <a href="#stickers">Stickers</a> section above.</p></article>
           <article class="card"><h3>How do I switch between Japanese and English input?</h3><p>Since <code class="inline">英数</code> and <code class="inline">かな</code> become Left and Right Command, press the <strong>Globe</strong> key or <code class="inline">Control + Space</code> to switch input sources anytime.</p></article>
-          <article class="card wide"><h3>Can I customize extra JIS keys like ろ or Right Command even further?</h3><p>Yes. Once KeyReMap gives you true US ANSI typing, pair it with <a href="https://wskncode.github.io/rulekeys/?utm_source=keyremap&amp;utm_medium=faq" target="_blank" rel="noopener">RuleKeys</a> to make extra keys on your Japanese MacBook super flexible (assign hold shortcuts like a dedicated Shortcuts key, AI/Siri trigger, or window tiling, plus a quick-tap action on the same key), with 1 rule free forever.</p></article>
+          <article class="card wide"><h3>Can I customize extra JIS keys like ろ or Right Command even further?</h3><p>Yes. Once KeyReMap gives you true US ANSI typing, pair it with <a href="https://wskncode.github.io/rulekeys/?utm_source=keyremap&amp;utm_medium=faq&amp;utm_campaign=yearend" target="_blank" rel="noopener">RuleKeys</a> to make extra keys on your Japanese MacBook super flexible (assign hold shortcuts like a dedicated Shortcuts key, AI/Siri trigger, or window tiling, plus a quick-tap action on the same key), with 1 rule free forever ($3.00 Pro with YEAREND through Dec 31, 2026).</p></article>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 40px;" aria-label="More Mac tools by wskncode">
+          <article class="card">
+            <h3>Using a Magic Mouse too?</h3>
+            <p>Add free 1, 2, and 3-finger tap-to-click, right-click, and middle-click with <strong>Magical Touch</strong>, plus a 14-day Pro trial for 3-finger drag and window swipes ($3.00 YEAREND through Dec 31, 2026, $10 reg.).</p>
+            <p style="margin-top: 10px;"><a href="https://wskncode.github.io/magicaltouch/?utm_source=keyremap&amp;utm_medium=cross_promo&amp;utm_campaign=yearend" target="_blank" rel="noopener">Try Magical Touch Free →</a></p>
+          </article>
+          <article class="card">
+            <h3>Want per-keyboard shortcuts?</h3>
+            <p>Pair KeyReMap with <strong>RuleKeys</strong> to give your MacBook and external desk keyboard separate one-key shortcut layers (1 rule free forever; $3.00 Pro with YEAREND through Dec 31, 2026, $9.99 reg.).</p>
+            <p style="margin-top: 10px;"><a href="https://wskncode.github.io/rulekeys/?utm_source=keyremap&amp;utm_medium=cross_promo&amp;utm_campaign=yearend" target="_blank" rel="noopener">Try RuleKeys Free →</a></p>
+          </article>
         </div>
 
         <div class="cta-box">
@@ -1182,7 +1203,7 @@
               window.location.href = "mailto:?subject=KeyReMap%20for%20Mac&body=" + encodeURIComponent(shareUrl);
             });
           } else if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(shareUrl).then(() => flash("Link copied — paste it on your Mac")).catch(() => {
+            navigator.clipboard.writeText(shareUrl).then(() => flash("Link copied. Paste it on your Mac")).catch(() => {
               window.location.href = "mailto:?subject=KeyReMap%20for%20Mac&body=" + encodeURIComponent(shareUrl);
             });
           } else {
@@ -1229,7 +1250,7 @@
       try {
         var q = new URLSearchParams(location.search), inc = {}, ok = /^[A-Za-z0-9_.~-]{1,64}$/;
         ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { var v = q.get(k); if (v && ok.test(v)) inc[k] = v; });
-        if (!inc.utm_source) return;
+        if (!inc.utm_source && !inc.utm_medium && !inc.utm_campaign) return;
         document.querySelectorAll('a[href*="gumroad.com/"]').forEach(function (a) {
           var u = new URL(a.href, location.href);
           if (!/(^|\.)gumroad\.com$/.test(u.hostname)) return;
