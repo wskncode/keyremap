@@ -72,6 +72,11 @@
             "@type": "Question",
             "name": "How do I switch between Japanese and English input?",
             "acceptedAnswer": { "@type": "Answer", "text": "Since 英数 and かな become Left and Right Command, press the Globe key or Control + Space to switch input sources anytime." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I completely remove KeyReMap?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Run this one Terminal command: curl -fsSL https://wskncode.github.io/keyremap/uninstall.sh | sudo bash . It asks for your Mac password, stops and deletes the background jobs (both current and older versions), removes the [US]® layout file and restores your built-in keyboard. It works even if you already deleted the download. Then remove [US]® in System Settings > Keyboard > Input Sources > Edit and restart." }
           }
         ]
       }
@@ -950,10 +955,10 @@
               </div>
             </div>
             <div>
-              <strong>Clean one-command uninstall:</strong> Removes both background jobs, deletes the layout file, and restores your built-in keyboard. Afterwards, remove <code class="inline">[US]®</code> from Input Sources and restart.
+              <strong>Clean one-command uninstall:</strong> Removes both background jobs (current and older versions), deletes the layout file, and restores your built-in keyboard. No download folder needed, so it still works if you deleted the zip. Afterwards, remove <code class="inline">[US]®</code> from Input Sources and restart.
               <div class="code-block">
-                <button type="button" class="copy-btn" data-copy="cd ~/Downloads/KeyReMap-2.0.2 && sudo ./install.sh uninstall">Copy</button>
-                <code>cd ~/Downloads/KeyReMap-2.0.2 &amp;&amp; sudo ./install.sh uninstall</code>
+                <button type="button" class="copy-btn" data-copy="curl -fsSL https://wskncode.github.io/keyremap/uninstall.sh | sudo bash">Copy</button>
+                <code>curl -fsSL https://wskncode.github.io/keyremap/uninstall.sh | sudo bash</code>
               </div>
             </div>
           </div>
@@ -978,6 +983,14 @@
           <article class="card"><h3>Do I need US keyboard stickers?</h3><p>No, KeyReMap works even if you touch-type on bare Japanese keycaps. If you want to paste US stickers onto your JIS MacBook, you can <a href="assets/jis-us-sticker-layout.jpg" download="KeyReMap-JIS-to-US-Stickers.jpg">download our custom US-for-JIS sticker layout free</a> or grab it in the <a href="#stickers">Stickers</a> section above.</p></article>
           <article class="card"><h3>How do I switch between Japanese and English input?</h3><p>Since <code class="inline">英数</code> and <code class="inline">かな</code> become Left and Right Command, press the <strong>Globe</strong> key or <code class="inline">Control + Space</code> to switch input sources anytime.</p></article>
           <article class="card wide"><h3>Can I customize extra JIS keys like ろ or Right Command even further?</h3><p>Yes. Once KeyReMap gives you true US ANSI typing, pair it with <a href="https://wskncode.github.io/rulekeys/?utm_source=keyremap&amp;utm_medium=faq&amp;utm_campaign=yearend" target="_blank" rel="noopener">RuleKeys</a> to make extra keys on your Japanese MacBook super flexible (assign hold shortcuts like a dedicated Shortcuts key, AI/Siri trigger, or window tiling, plus a quick-tap action on the same key), with 1 rule free forever ($3.00 Pro with YEAREND through Dec 31, 2026).</p></article>
+          <article class="card wide">
+            <h3>How do I completely remove KeyReMap?</h3>
+            <p>Run this one Terminal command. It asks for your Mac password, stops and deletes the background jobs (both current and older versions), removes the <code class="inline">[US]®</code> layout file, and restores your built-in keyboard. It works even if you already deleted the download. Then remove <code class="inline">[US]®</code> in <strong>System Settings → Keyboard → Input Sources → Edit</strong> and restart.</p>
+            <div class="code-block">
+              <button type="button" class="copy-btn" data-copy="curl -fsSL https://wskncode.github.io/keyremap/uninstall.sh | sudo bash">Copy</button>
+              <code>curl -fsSL https://wskncode.github.io/keyremap/uninstall.sh | sudo bash</code>
+            </div>
+          </article>
         </div>
 
         <div class="grid-2" style="margin-bottom: 40px;" aria-label="More Mac tools by wskncode">
