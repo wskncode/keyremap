@@ -275,6 +275,7 @@
     .studio-trust-bar a:hover { color: var(--accent); text-decoration: underline; }
     .studio-trust-sep { color: var(--ink-dim); }
 
+    .first-launch-box.first-launch-bottom { margin: 32px auto 0; }
     .first-launch-box {
       width: 100%; max-width: 920px; margin-bottom: 22px; padding: 14px 16px; border-radius: 14px;
       border: 1px solid var(--line-strong); background: rgba(19, 23, 32, 0.74); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
@@ -579,29 +580,6 @@
           <span class="studio-trust-sep" aria-hidden="true">·</span>
           <a href="mailto:wskncode@gmail.com">Direct support</a>
         </div>
-
-        <aside class="first-launch-box" aria-label="Install and Privacy summary">
-          <div class="first-launch-head">
-            <span class="first-launch-kicker">Install &amp; Privacy</span>
-            <div class="first-launch-links">
-              <a href="#install">3-step Terminal setup &amp; SHA-256</a>
-              <span aria-hidden="true">·</span>
-              <a href="https://github.com/wskncode/keyremap/releases/tag/v2.0.2" target="_blank" rel="noopener">Official v2.0.2 release</a>
-              <span aria-hidden="true">·</span>
-              <a href="#faq">One-command uninstall</a>
-            </div>
-          </div>
-          <div class="first-launch-grid">
-            <div class="first-launch-item">
-              <h3>Terminal installer, no .app bundle</h3>
-              <p>Install once via Terminal (<code>sudo ./install.sh</code>) to add <code>JIStoUS.keylayout</code> and built-in <code>hidutil</code> mappings. No menu-bar app, and one command restores your MacBook anytime.</p>
-            </div>
-            <div class="first-launch-item">
-              <h3>Zero Accessibility &amp; Zero Telemetry</h3>
-              <p>Requires no Accessibility or Input Monitoring grant, never watches or logs keystrokes, needs no account, and affects only your built-in Japanese (JIS) MacBook keyboard.</p>
-            </div>
-          </div>
-        </aside>
 
         <div class="hero-stage-window" aria-label="Interactive Japanese JIS to US ANSI keyboard preview">
           <div class="window-topbar">
@@ -1078,6 +1056,29 @@
             <p style="margin-top: 10px;"><a href="https://wskncode.github.io/rulekeys/?utm_source=keyremap&amp;utm_medium=cross_promo&amp;utm_campaign=yearend" target="_blank" rel="noopener">Try RuleKeys Free →</a></p>
           </article>
         </div>
+
+        <aside class="first-launch-box first-launch-bottom" aria-label="Install and Privacy summary">
+          <div class="first-launch-head">
+            <span class="first-launch-kicker">Install &amp; Privacy</span>
+            <div class="first-launch-links">
+              <a href="#install">3-step Terminal setup &amp; SHA-256</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://github.com/wskncode/keyremap/releases/tag/v2.0.2" target="_blank" rel="noopener">Official v2.0.2 release</a>
+              <span aria-hidden="true">·</span>
+              <a href="#faq">One-command uninstall</a>
+            </div>
+          </div>
+          <div class="first-launch-grid">
+            <div class="first-launch-item">
+              <h3>Terminal installer, no .app bundle</h3>
+              <p>Install once via Terminal (<code>sudo ./install.sh</code>) to add <code>JIStoUS.keylayout</code> and built-in <code>hidutil</code> mappings. No menu-bar app, and one command restores your MacBook anytime.</p>
+            </div>
+            <div class="first-launch-item">
+              <h3>Zero Accessibility &amp; Zero Telemetry</h3>
+              <p>Requires no Accessibility or Input Monitoring grant, never watches or logs keystrokes, needs no account, and affects only your built-in Japanese (JIS) MacBook keyboard.</p>
+            </div>
+          </div>
+        </aside>
 
         <div class="cta-box">
           <h2>Ready for US typing on your Japanese MacBook?</h2>
