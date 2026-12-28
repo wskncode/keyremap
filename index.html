@@ -43,7 +43,7 @@
       {
         "@type": "SoftwareApplication",
         "name": "KeyReMap",
-        "softwareVersion": "2.0.2",
+        "softwareVersion": "2.0.3",
         "operatingSystem": "macOS",
         "applicationCategory": "UtilitiesApplication",
         "copyrightHolder": { "@type": "Organization", "name": "wskncode" },
@@ -58,6 +58,11 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "My keys stopped remapping after macOS 27.4",
+            "acceptedAnswer": { "@type": "Answer", "text": "On a MacBook's built-in JIS keyboard with macOS 27.4: download KeyReMap 2.0.3, unzip it, run sudo ./install.sh in that folder, then restart." }
+          },
           {
             "@type": "Question",
             "name": "Does KeyReMap affect my external keyboard?",
@@ -552,12 +557,12 @@
       <div class="container hero-in">
         <div class="hero-eyebrow">
           <span class="hero-eyebrow-dot" aria-hidden="true"></span>
-          <span>v2.0.2 · Built-in Japanese (JIS) MacBook · $0+ ($10 suggested)</span>
+          <span>v2.0.3 · Built-in Japanese (JIS) MacBook · $0+ ($10 suggested)</span>
         </div>
         <h1>Every US key. <span class="h-muted">Right where your fingers expect it.</span></h1>
         <p class="lead">KeyReMap transforms your MacBook's built-in Japanese keyboard to type like US ANSI. Your number row, quotes, brackets, and Command keys work from the login screen to iPad Universal Control, while external keyboards stay untouched.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="https://wskncode.gumroad.com/l/keyremap?utm_source=landing&amp;utm_medium=button&amp;utm_campaign=hero" target="_blank" rel="noopener">Get KeyReMap 2.0.2 · $0+</a>
+          <a class="btn btn-primary btn-lg" href="https://wskncode.gumroad.com/l/keyremap?utm_source=landing&amp;utm_medium=button&amp;utm_campaign=hero" target="_blank" rel="noopener">Get KeyReMap 2.0.3 · $0+</a>
           <a class="btn btn-secondary btn-lg" href="#install">See 3-step setup</a>
         </div>
         <div class="hero-meta-links">
@@ -578,7 +583,7 @@
               <span class="mac-dot mac-dot-yellow"></span>
               <span class="mac-dot mac-dot-green"></span>
             </div>
-            <span class="window-title">KeyReMap v2.0.2 · Interactive JIS → US ANSI Preview</span>
+            <span class="window-title">KeyReMap v2.0.3 · Interactive JIS → US ANSI Preview</span>
             <span class="window-status-pill">Built-in JIS Only</span>
           </div>
 
@@ -830,7 +835,7 @@
               <tr>
                 <th>Experience on a JIS MacBook</th>
                 <th>Stock "U.S." Input Source</th>
-                <th class="col-highlight">With KeyReMap v2.0.2</th>
+                <th class="col-highlight">With KeyReMap v2.0.3</th>
               </tr>
             </thead>
             <tbody>
@@ -958,10 +963,10 @@
           <article class="card">
             <span class="step-num">1</span>
             <h3>Download &amp; run the installer</h3>
-            <p>Unzip <code class="inline">KeyReMap-2.0.2.zip</code>, then run this command in Terminal:</p>
+            <p>Unzip <code class="inline">KeyReMap-2.0.3.zip</code>, then run this command in Terminal:</p>
             <div class="code-block">
-              <button type="button" class="copy-btn" data-copy="cd ~/Downloads/KeyReMap-2.0.2 && sudo ./install.sh">Copy</button>
-              <code>cd ~/Downloads/KeyReMap-2.0.2 &amp;&amp; sudo ./install.sh</code>
+              <button type="button" class="copy-btn" data-copy="cd ~/Downloads/KeyReMap-2.0.3 && sudo ./install.sh">Copy</button>
+              <code>cd ~/Downloads/KeyReMap-2.0.3 &amp;&amp; sudo ./install.sh</code>
             </div>
           </article>
           <article class="card">
@@ -980,7 +985,7 @@
           <summary>Using an iPad with Universal Control, verifying, or uninstalling?</summary>
           <div class="tech-body">
             <div><strong>iPad over Universal Control:</strong> Move your Mac cursor onto the iPad, then open iPad <strong>Settings → General → Keyboard → Hardware Keyboard → English → Australian</strong>.</div>
-            <div><strong>How it works under the hood:</strong> KeyReMap applies 16 hardware key moves to the built-in keyboard via <code class="inline">hidutil</code> (preserving existing mappings such as <code class="inline">Caps Lock → F20</code>), re-checks every 3 seconds via lightweight <code class="inline">launchd</code> jobs if macOS restarts its HID service, and installs <code class="inline">/Library/Keyboard Layouts/JIStoUS.keylayout</code>.</div>
+            <div><strong>How it works under the hood:</strong> KeyReMap applies 16 hardware key moves to the built-in keyboard via <code class="inline">hidutil</code> (preserving existing mappings such as <code class="inline">Caps Lock → F20</code>), re-checks every 3 seconds via one startup job running as root if macOS restarts its HID service, and installs <code class="inline">/Library/Keyboard Layouts/JIStoUS.keylayout</code>.</div>
             <div>
               <strong>Verify in Terminal:</strong>
               <div class="code-block">
@@ -989,10 +994,10 @@
               </div>
             </div>
             <div>
-              <strong>Verify SHA-256 checksum (official package):</strong> Expected hash is <code class="inline">f709d76b3326fbf101eeaef6eb25cedd6bc80f3f26f674f7996f82cd2b2569a0</code>.
+              <strong>Verify SHA-256 checksum (official package):</strong> Expected hash is <code class="inline">8eee48aeffe0b5e97480497bccaa9455281a26aa1e6310e79baf68dfcc92f2a3</code>.
               <div class="code-block">
-                <button type="button" class="copy-btn" data-copy="shasum -a 256 ~/Downloads/KeyReMap-2.0.2.zip">Copy</button>
-                <code>shasum -a 256 ~/Downloads/KeyReMap-2.0.2.zip</code>
+                <button type="button" class="copy-btn" data-copy="shasum -a 256 ~/Downloads/KeyReMap-2.0.3.zip">Copy</button>
+                <code>shasum -a 256 ~/Downloads/KeyReMap-2.0.3.zip</code>
               </div>
             </div>
             <div>
@@ -1017,6 +1022,14 @@
         </div>
 
         <div class="grid-2" style="margin-bottom: 40px;">
+          <article class="card wide">
+            <h3>My keys stopped remapping after macOS 27.4</h3>
+            <p>On a MacBook's built-in JIS keyboard, macOS 27.4 lists the key moves set by KeyReMap 2.0.2's login job but ignores them. Download 2.0.3, unzip it, run this in Terminal, then restart.</p>
+            <div class="code-block">
+              <button type="button" class="copy-btn" data-copy="cd ~/Downloads/KeyReMap-2.0.3 &amp;&amp; sudo ./install.sh">Copy</button>
+              <code>cd ~/Downloads/KeyReMap-2.0.3 &amp;&amp; sudo ./install.sh</code>
+            </div>
+          </article>
           <article class="card"><h3>Does it affect my external keyboard?</h3><p>No. KeyReMap targets only the MacBook's built-in JIS keyboard, so external US or mechanical keyboards behave exactly as before.</p></article>
           <article class="card"><h3>Does it need Accessibility permission?</h3><p>No. There is no background menu-bar app watching your keystrokes, and no Accessibility or Input Monitoring grant is required.</p></article>
           <article class="card"><h3>What about FileVault at cold boot?</h3><p>With FileVault enabled, the very first password prompt after a cold restart runs before macOS boots, so remapping is not active yet. A letters-only password avoids any mismatch.</p></article>
@@ -1053,7 +1066,7 @@
             <div class="first-launch-links">
               <a href="#install">3-step Terminal setup &amp; SHA-256</a>
               <span aria-hidden="true">·</span>
-              <a href="https://github.com/wskncode/keyremap/releases/tag/v2.0.2" target="_blank" rel="noopener">Official v2.0.2 release</a>
+              <a href="https://github.com/wskncode/keyremap/releases/tag/v2.0.3" target="_blank" rel="noopener">Official v2.0.3 release</a>
               <span aria-hidden="true">·</span>
               <a href="#faq">One-command uninstall</a>
             </div>
@@ -1072,12 +1085,12 @@
 
         <div class="cta-box">
           <h2>Ready for US typing on your Japanese MacBook?</h2>
-          <p>Get KeyReMap 2.0.2 and the custom sticker layout on Gumroad: pay $10, or name your own price including $0. Download the sticker layout free right here too, run the installer once, and type like you never left a US keyboard.</p>
+          <p>Get KeyReMap 2.0.3 and the custom sticker layout on Gumroad: pay $10, or name your own price including $0. Download the sticker layout free right here too, run the installer once, and type like you never left a US keyboard.</p>
           <div class="hero-actions" style="margin-bottom:0">
             <a class="btn btn-primary btn-lg" href="https://wskncode.gumroad.com/l/keyremap?utm_source=landing&amp;utm_medium=button&amp;utm_campaign=pricing" target="_blank" rel="noopener">Get KeyReMap on Gumroad ($0+)</a>
             <a class="btn btn-secondary btn-lg" href="assets/jis-us-sticker-layout.jpg" download="KeyReMap-JIS-to-US-Stickers.jpg">Download Free Sticker Layout</a>
           </div>
-          <div class="cta-meta">v2.0.2 (2026-12-10) · Built-in JIS MacBook (country code 15) · SHA-256: f709d76b3326fbf101eeaef6eb25cedd6bc80f3f26f674f7996f82cd2b2569a0</div>
+          <div class="cta-meta">v2.0.3 (2026-12-28) · Built-in JIS MacBook (country code 15) · SHA-256: 8eee48aeffe0b5e97480497bccaa9455281a26aa1e6310e79baf68dfcc92f2a3</div>
           <div class="cta-meta" style="margin-top:6px;">© 2026 wskncode · Freeware, All Rights Reserved. Official free download only; not for resale or redistribution (<a href="LICENSE" style="color:inherit;text-decoration:underline;">License</a>).</div>
         </div>
 
@@ -1085,7 +1098,7 @@
           <span class="studio-trust-badge">wskncode</span>
           <span>Independent macOS utility studio (Magical Touch, RuleKeys, KeyReMap).</span>
           <span class="studio-trust-sep" aria-hidden="true">·</span>
-          <a href="https://github.com/wskncode/keyremap/releases" target="_blank" rel="noopener">GitHub Releases (v2.0.2)</a>
+          <a href="https://github.com/wskncode/keyremap/releases" target="_blank" rel="noopener">GitHub Releases (v2.0.3)</a>
           <span class="studio-trust-sep" aria-hidden="true">·</span>
           <a href="https://wskncode.github.io/magicaltouch/apps/?utm_source=keyremap&amp;utm_medium=bottom&amp;utm_campaign=hub">All Mac apps</a>
           <span class="studio-trust-sep" aria-hidden="true">·</span>
@@ -1103,7 +1116,7 @@
   <footer>
     <div class="container footer-inner">
       <div>
-        <p>© 2026 wskncode · All rights reserved · KeyReMap v2.0.2 · Official freeware (not for resale) · Support: <a href="mailto:wskncode@gmail.com">wskncode@gmail.com</a></p>
+        <p>© 2026 wskncode · All rights reserved · KeyReMap v2.0.3 · Official freeware (not for resale) · Support: <a href="mailto:wskncode@gmail.com">wskncode@gmail.com</a></p>
         <div class="footer-badge">
           <a href="https://www.mactools.pro">
             <img class="badge-dark" src="https://www.mactools.pro/mactools-badge-dark.svg" alt="Listed on MacTools Pro" width="176" height="44">

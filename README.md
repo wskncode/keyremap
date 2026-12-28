@@ -1,21 +1,21 @@
-# KeyReMap v2.0.2
+# KeyReMap v2.0.3
 
 Transform a MacBook's built-in Japanese (JIS) keyboard to type like US ANSI from the login screen to iPad Universal Control, while external keyboards stay untouched.
 
 - **Official Website:** [wskncode.github.io/keyremap](https://wskncode.github.io/keyremap/?utm_source=github&utm_medium=readme&utm_campaign=yearend)
 - **Official Download ($0+ Freeware):** [Get KeyReMap on Gumroad ($0+)](https://wskncode.gumroad.com/l/keyremap?utm_source=github&utm_medium=readme&utm_campaign=yearend)
-- **Latest Package:** `downloads/KeyReMap-2.0.2.zip` (`11,052` bytes)
-- **SHA-256:** `f709d76b3326fbf101eeaef6eb25cedd6bc80f3f26f674f7996f82cd2b2569a0`
+- **Latest Package:** `downloads/KeyReMap-2.0.3.zip` (`11,110` bytes)
+- **SHA-256:** `8eee48aeffe0b5e97480497bccaa9455281a26aa1e6310e79baf68dfcc92f2a3`
 - **Support:** `wskncode@gmail.com`
 
 ## Install Steps (Terminal Script, No App Bundle)
 
-KeyReMap installs a native macOS `.keylayout` file and a lightweight `hidutil` mapping job rather than a background `.app` bundle, so it does not trigger the Gatekeeper "Open Anyway" app prompt:
+KeyReMap installs a native macOS `.keylayout` file and one `hidutil` startup job running as root rather than a background `.app` bundle, so it does not trigger the Gatekeeper "Open Anyway" app prompt:
 
-1. Download and unzip `downloads/KeyReMap-2.0.2.zip`.
+1. Download and unzip `downloads/KeyReMap-2.0.3.zip`.
 2. In Terminal, run:
    ```bash
-   cd ~/Downloads/KeyReMap-2.0.2
+   cd ~/Downloads/KeyReMap-2.0.3
    sudo ./install.sh
    ```
 3. Restart once (or log out and in), then select **[US]®** in **System Settings > Keyboard > Input Sources**.

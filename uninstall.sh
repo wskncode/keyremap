@@ -18,7 +18,7 @@
 #  Safe to run twice. Missing files are not an error.
 # ══════════════════════════════════════════════════════════════════════════
 
-VERSION="2.0.2"
+VERSION="2.0.3"
 
 LAYOUT_DST="/Library/Keyboard Layouts/JIStoUS.keylayout"
 
