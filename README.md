@@ -22,10 +22,10 @@ KeyReMap installs a native macOS `.keylayout` file and one `hidutil` startup job
 
 Full details, verification commands, iPad Universal Control setup, and uninstall steps live on the [official KeyReMap page](https://wskncode.github.io/keyremap/?utm_source=github&utm_medium=readme&utm_campaign=yearend).
 
-## More Mac Tools by wskncode (Year-End Sale through Dec 31, 2026 PST)
+## More Mac Tools by wskncode (Pro Offers)
 
-- **RuleKeys ($3.00 Pro with code `YEAREND`, 70% off $9.99 regular):** Pair with KeyReMap to turn extra JIS keys (`ろ`, Right Command, Caps Lock) into hold/tap Mac shortcuts with separate rules per keyboard. 1 rule free forever + 14-day Pro trial. [Explore RuleKeys](https://wskncode.github.io/rulekeys/?utm_source=github&utm_medium=readme&utm_campaign=yearend) | [Get Pro for $3.00](https://wskncode.gumroad.com/l/rulekeys/YEAREND?wanted=true&utm_source=github&utm_medium=readme&utm_campaign=yearend)
-- **Magical Touch ($3.00 Pro with code `YEAREND`, 70% off $10 regular):** Add silent tap-to-click, 2-finger right-click, 3-finger middle-click (Free forever), plus 3-finger drag and window swipes (14-day Pro trial) to Apple Magic Mouse. [Explore Magical Touch](https://wskncode.github.io/magicaltouch/?utm_source=github&utm_medium=readme&utm_campaign=yearend) | [Get Pro for $3.00](https://wskncode.gumroad.com/l/magicaltouch/YEAREND?wanted=true&utm_source=github&utm_medium=readme&utm_campaign=yearend)
+- **RuleKeys ($3.99 Pro with code `RKLAUNCH`, 60% off $9.99 regular):** Pair with KeyReMap to turn extra JIS keys (`ろ`, Right Command, Caps Lock) into hold/tap Mac shortcuts with separate rules per keyboard. 1 rule free forever + 14-day Pro trial. [Explore RuleKeys](https://wskncode.github.io/rulekeys/?utm_source=github&utm_medium=readme&utm_campaign=yearend) | [Get Pro for $3.99](https://wskncode.gumroad.com/l/rulekeys/RKLAUNCH?wanted=true&utm_source=github&utm_medium=readme&utm_campaign=yearend)
+- **Magical Touch ($4.99 Pro with code `LAUNCH`, 50% off $10 regular):** Add silent tap-to-click, 2-finger right-click, 3-finger middle-click (Free forever), plus 3-finger drag and window swipes (14-day Pro trial) to Apple Magic Mouse. [Explore Magical Touch](https://wskncode.github.io/magicaltouch/?utm_source=github&utm_medium=readme&utm_campaign=yearend) | [Get Pro for $4.99](https://wskncode.gumroad.com/l/magicaltouch/LAUNCH?wanted=true&utm_source=github&utm_medium=readme&utm_campaign=yearend)
 - **All wskncode Apps:** [wskncode.github.io/magicaltouch/apps](https://wskncode.github.io/magicaltouch/apps/?utm_source=github&utm_medium=readme&utm_campaign=yearend)
 
 ## Copyright & License
